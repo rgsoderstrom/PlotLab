@@ -767,15 +767,23 @@ namespace FunctionLibrary
         static public PLVariable Max (PLVariable arg) {return MaxMinCommon (Math.Max, arg);}
         static public PLVariable Min (PLVariable arg) {return MaxMinCommon (Math.Min, arg);}
 
+        //********************************************************************************
+        //********************************************************************************
         //*********************************************************************************************
 
         static public PLVariable Sum (PLVariable arg) 
         {
-            PLRMatrix mat = arg as PLRMatrix;
+            PLRMatrix mat  = arg as PLRMatrix;
+            PLCMatrix cmat = arg as PLCMatrix;
 
-            if (mat == null)
-                throw new Exception ("Sum requires a vector or matrix input");
+            if (mat  != null) return SumRealMatrix (mat);
+            if (cmat != null) return SumComplexMatrix (cmat);
 
+            throw new Exception ("Sum function requires vector or matrix input");
+        }
+
+        static private PLVariable SumRealMatrix (PLRMatrix mat)
+        {
             // Vector
             if (mat.Rows == 1 || mat.Cols == 1)
             {
@@ -804,6 +812,38 @@ namespace FunctionLibrary
             return results;
         }
 
+        static private PLVariable SumComplexMatrix (PLCMatrix cmat)
+        {
+            // Vector
+            if (cmat.Rows == 1 || cmat.Cols == 1)
+            {
+                int count = cmat.Size; 
+                CommonMath.Complex val = cmat.Data [0, 0];
+
+                for (int i = 1; i<count; i++)
+                    val += cmat [i].Data;
+
+                return new PLComplex (val);
+            }
+
+            // matrix
+            PLCMatrix results = new PLCMatrix (1, cmat.Cols);
+
+            for (int col=0; col<cmat.Cols; col++)
+            {
+                CommonMath.Complex val = cmat [0, col].Data;
+
+                for (int row = 1; row<cmat.Rows; row++)
+                    val += cmat [row, col].Data;
+
+                results [0, col] = new PLComplex (val);
+            }
+
+            return results;
+        }
+
+        //********************************************************************************
+        //********************************************************************************
         //********************************************************************************
 
         static public PLVariable Median (PLVariable arg)
