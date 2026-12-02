@@ -116,6 +116,12 @@ namespace PLCommon
                     results.Add (new PLDouble (Data * d2));
                 }
 
+                else if (plv is PLComplex)
+                {
+                    CommonMath.Complex d2 = (plv as PLComplex).Data;
+                    results.Add (new PLComplex (Data * d2));
+                }
+
                 else
                     throw new Exception ("Multiplication by list of " + plv.GetType () + " not implemented");
             }
