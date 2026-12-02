@@ -1,5 +1,9 @@
 
-% fourier1 - section 17.2 equation 1
+% FourierSeries1 
+
+%  trigonometric form of Fourier series
+%  - H&K section 17.2 equation 1
+
 
 T = 0.4; % time for 1 period
 f0 = 1 / T;

@@ -1,5 +1,5 @@
 
-% integrate.m
+% NumericalIntegration1.m
 
 % Simpson's 1/3 rule, from Google's AI Summary
 % 	web article uses 0-based indexing
@@ -7,7 +7,7 @@
 % Simpson's requires an even number of intervals 
 %	i.e. length (y) is odd
 
-function [results] = integrate (y, dx)
+function [results] = NumericalIntegration1 (y, dx)
 
 N = length (y);
 
