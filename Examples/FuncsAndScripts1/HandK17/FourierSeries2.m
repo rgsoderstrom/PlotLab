@@ -10,7 +10,7 @@ T = 0.4; % time for 1 period
 f0 = 1 / T;
 
 t0  = T / 6; % time of rising edge
-tau = T / 16; % pulse width, (T / 5) to match book
+tau = T / 5; % pulse width, (T / 5) to match book
 
 N = 257;
 t = linspace (0, T, N);
@@ -48,14 +48,7 @@ for k = K,
 	% plot (t, real (sinusoid), 'r');
 	% plot (t, imag (sinusoid), 'g');
 
-
-	coef = NumericalIntegration1 (integrand, dt) * (1 / T);
-	% coef = (1 / T) * NumericalIntegration1 (integrand, dt);
-
-
-	% c1 = NumericalIntegration1 (integrand, dt);
-	% coef = (1 / T) * c1; % NumericalIntegration1 (integrand, dt);
-
+	coef = (1 / T) * NumericalIntegration1 (integrand, dt);
 	coefs (k+1) = mag (coef);
 end
 
