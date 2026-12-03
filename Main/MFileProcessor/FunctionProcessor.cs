@@ -86,19 +86,28 @@ namespace PLMain
 
             //*******************************************************
 
-            // Output results. If only a single PLDouble, return it as PLDouble
-            // else put all in a PLList
+            // Output results. If only a single entry in the list, return it as 
+            // that type
 
             if (formalOutputParameters.Count == 1)
             {
                 string str = formalOutputParameters [0];
                 PLVariable plv = Workspace.Get (str);
 
-                if (plv is PLDouble)
-                {
-                    return plv as PLDouble;
-                }
+                if (plv is PLDouble)  return plv as PLDouble;
+                if (plv is PLComplex) return plv as PLComplex;
+                if (plv is PLMatrix)  return plv as PLMatrix;
+                if (plv is PLString)  return plv as PLString;
+
+                return plv;
             }
+
+
+
+
+            // if all are PLDouble or PLComplex, convert to matrix
+
+
 
             // else build a list of actual outputs in same order as formal outputs
             PLList actualOutputs = new PLList ();
