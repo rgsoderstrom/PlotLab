@@ -37,35 +37,17 @@ end
 
 clf ; plot (t, signal, 'r') ; hold on
 
+K = 1; % number of harmonics to calculate
 
-% DC component
-a0 = (1/T) * integrate (signal, dt);
-
-% Harmonics
-K = 1:3;
-
-a = zeros (1, length (K)); % cos coefficients
-b = zeros (1, length (K)); % sin    "
-
-for k = K,
-	w = cos (k * 2 * pi * f0 * t);
-	v = signal .* w;
-	a (k) = (2 / T) * integrate (v, dt);
-end
-
-for k = K,
-	w = sin (k * 2 * pi * f0 * t);
-	v = signal .* w;
-	b (k) = (2 / T) * integrate (v, dt);
-end
+[a0, a, b] = TrigFourierSeries (signal, t, K);
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-% Approximate input by adding harmonics
+% Reconstruct input by adding harmonics
 
 reconstructed = a0 * ones (1, length (t));
 
-for k = K,
+for k = (1:K),
 	v = a (k) * cos (k * 2 * pi * f0 * t);
 	w = b (k) * sin (k * 2 * pi * f0 * t);
 	reconstructed = reconstructed + v + w;

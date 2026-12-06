@@ -42,12 +42,6 @@ for k = K,
 	sinusoid  = cos (arg) - j * sin (arg);
 	integrand = signal .* sinusoid;
 
-	% plot (t, real (integrand), 'r');
-	% plot (t, imag (integrand), 'g');
-
-	% plot (t, real (sinusoid), 'r');
-	% plot (t, imag (sinusoid), 'g');
-
 	coef = (1 / T) * NumericalIntegration1 (integrand, dt);
 	coefs (k+1) = mag (coef);
 end
