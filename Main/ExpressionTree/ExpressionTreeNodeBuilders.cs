@@ -393,7 +393,7 @@ namespace PLMain
             Operator = Pair.Get1.AnnotatedText.Plain;
             NodeType = Pair.Get1.Type;
 
-            string matrixName = Operator;
+            string variableName = Operator;
 
             TokenParsing parsing = new TokenParsing ();
             List<string> args = parsing.SplitSubmatrixArgs (Pair.Get2.AnnotatedText);
@@ -401,21 +401,24 @@ namespace PLMain
             //for (int i=0; i<args.Count; i++)
             //    Console.WriteLine (i + ": " + args [i].Plain);
 
-            PLVariable prows = Workspace.EvaluateFunction ("rows", matrixName);
+            PLVariable prows = Workspace.EvaluateFunction ("rows", variableName);
             int rows = (prows as PLInteger).Data;
 
-            PLVariable pcols = Workspace.EvaluateFunction ("cols", matrixName);
+            PLVariable pcols = Workspace.EvaluateFunction ("cols", variableName);
             int cols = (pcols as PLInteger).Data;
 
             bool IsMatrix    = rows >  1 && cols >  1;
             bool IsRowVector = rows == 1 && cols >  1;
             bool IsColVector = rows >  1 && cols == 1;
+
             bool IsScalar    = rows == 1 && cols == 1;
+            //bool IsScalar    = false;//rows == 1 && cols == 1;
+            //IsRowVector = rows == 1 && cols == 1;
 
             if (IsRowVector || IsColVector)
             {
                 if (args.Count != 1)
-                    throw new Exception ("Extract from vector requires one arg: " + matrixName);
+                    throw new Exception ("Extract from vector requires one arg: " + variableName);
 
                 string str = args [0];
                 Operands.Add (new ExpressionTreeNode (str));
@@ -430,14 +433,34 @@ namespace PLMain
                 }
 
                 else 
-                    throw new Exception ("Extract from matrix requires two args: " + matrixName);
+                    throw new Exception ("Extract from matrix requires two args: " + variableName);
             }
 
             else if (IsScalar)
-                throw new Exception ("Cannot extract submatrix from a scalar: " + matrixName);
+            {
+                // this is only allowed if all args evaluate to 1
+                //  - someScalar (1, 1) is OK
+                //  - someScalar (2, 3) is an error
+
+                // GetVariable () won't check operands of a scalar, so we do it here
+
+                bool error = false;
+
+                foreach (string arg in args)
+                {
+                    ExpressionTreeNode node = new ExpressionTreeNode (arg);
+                    PLVariable var = node.Value;
+
+                    if (var is PLDouble)  {if ((var as PLDouble).Data != 1)  error = true;}
+                    if (var is PLInteger) {if ((var as PLInteger).Data != 1) error = true;}
+                }
+
+                if (error == true)
+                    throw new Exception ("Error treating scaler " + variableName + " like a matrix. Index must equal 1");
+            }
 
             else
-                throw new Exception ("Error extracting submatrix from: " + matrixName);
+                throw new Exception ("DDD Error extracting submatrix from: " + variableName);
         }
     }
 }
