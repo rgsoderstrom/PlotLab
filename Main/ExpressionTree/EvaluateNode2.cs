@@ -368,11 +368,11 @@ namespace PLMain
 
         private void OverwriteExistingMatrix (string name)
         {
-            PLRMatrix LeftSide = Workspace.Get (name) as PLRMatrix;
+            PLMatrix LeftSide = Workspace.Get (name) as PLMatrix;
 
             if (LeftSide != null) // left side is a matrix
             {
-                if (Operands [0].Operands.Count > 0) // left side is a aub-matrix
+                if (Operands [0].Operands.Count > 0) // left side is a sub-matrix
                 {
                     PLVariable overwriteData = Operands [1].Value;  // new data to replace some of the old
                     PLDouble overwrite1 = overwriteData as PLDouble;
