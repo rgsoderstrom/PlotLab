@@ -91,10 +91,10 @@ namespace PLWorkspace
             bool found = ws.Get (name, ref oldData);
 
             if (found == false)
-                throw new Exception ("Faild to find " + name + " in workspace " + ws.Name);
+                throw new Exception ("Failed to find " + name + " in workspace " + ws.Name);
 
             if (tlcRow < 1 || tlcCol < 1 || tlcRow > oldData.Rows || tlcCol > oldData.Cols)
-                throw new Exception ("Top left corner indices out of range");
+                throw new Exception ("Starting index of matrix overwrite outside of original matrix");
 
             if (tlcRow + newData.Rows > oldData.Rows + 1 || tlcCol + newData.Cols > oldData.Cols + 1)
                 throw new Exception ("Attempt to write outside of matrix " + name);
