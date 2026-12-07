@@ -29,24 +29,17 @@ width = falling - rising + 1;
 signal = zeros (1, N);
 signal (rising:falling) = ones (1, width);
 
-clf ; plot (t, signal); hold on
+figure (1) ; clf
+plot (t, signal); hold on
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-K = 0 : 16; % 64;
+K = 15;
 
-coefs = zeros (1, length (K));
+coefs = ComplexFourierSeries (signal, t, K);
 
-for k = K,
-	arg = k * 2 * pi * f0 * t;
-	sinusoid  = cos (arg) - j * sin (arg);
-	integrand = signal .* sinusoid;
+freqs = f0 * (0 : 1 : length (coefs) - 1);
 
-	coef = (1 / T) * NumericalIntegration1 (integrand, dt);
-	coefs (k+1) = mag (coef);
-end
-
-% coefs (1) = DC = width / (N - 1)
-freqs = 0 : 1 : length (coefs) - 1;
-figure ; plot (freqs, coefs / coefs (1), '*', 'Size', 0.2)
+figure (2) ; clf
+plot (freqs, mag (coefs), '*', 'Size', 0.2)
 
