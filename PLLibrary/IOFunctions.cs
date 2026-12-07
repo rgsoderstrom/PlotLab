@@ -184,6 +184,11 @@ namespace FunctionLibrary
                 Print?.Invoke (mat.ToString () + "\n");
             }
 
+            else if (a is PLCMatrix cmat)
+            {
+                Print?.Invoke (cmat.ToString () + "\n");
+            }
+
             else if (a is PLDouble dbl)
             {
                 Print?.Invoke (dbl.ToString () + "\n");
