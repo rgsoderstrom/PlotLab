@@ -159,8 +159,8 @@ namespace PLMain
 
         static internal PLMatrix ColVector (PLList elements)
         {
-            if (elements.Count == 0)
-                throw new Exception ("ColVector - empty inputs list");
+            if (elements.Count == 0)             
+                return new PLRMatrix (0, 1);
 
             // make sure all elements have the same number of cols
             int cols = elements [0].Cols;
@@ -241,7 +241,7 @@ namespace PLMain
         static internal PLMatrix RowVector (PLList elements)
         {
             if (elements.Count == 0)
-                throw new Exception ("RowVector - empty inputs list");
+                return new PLRMatrix (1, 0);
 
             // make sure all elements have the same number of rows
             int rows = elements [0].Rows;
