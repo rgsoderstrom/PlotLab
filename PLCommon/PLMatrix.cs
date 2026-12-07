@@ -79,6 +79,15 @@ namespace PLCommon
 
         public override string ToString ()
         {
+
+            // doesn't handle all cases well
+
+            if (Rows == 0 || Cols == 0)
+                return "[]";
+
+
+
+
             string str = Rows > 1 ? "\n" : " ";
 
             try
