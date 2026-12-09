@@ -155,7 +155,7 @@ namespace PLMain
             catch (Exception ex)
             {
                 EventLog.WriteLine ("Error in ProcessString: " + ex.Message);
-                Print (ex.Message);
+                Print?.Invoke (ex.Message);
             }
 
             return BlockTerminationReason.Completed;

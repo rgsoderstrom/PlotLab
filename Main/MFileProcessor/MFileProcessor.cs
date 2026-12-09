@@ -40,6 +40,8 @@ namespace PLMain
         //
         public virtual void Run ()
         {
+            int entryCount = BlockManager.NumberPartialBlocks;
+
             InputLineProcessor ip = new InputLineProcessor (Print);
 
             foreach (string raw in fileLines)
@@ -67,10 +69,17 @@ namespace PLMain
 
                     if (ip.SupressPrinting == false)
                     {
-                        Print (ans.ToString ());
-                        Print ("\n");
+                        Print?.Invoke (ans.ToString () + "\n");
                     }
                 }
+            }
+
+            int exitCount = BlockManager.NumberPartialBlocks;
+
+            if (entryCount != exitCount)
+            { 
+                BlockManager.Clear ();
+                throw new Exception ("Block nesting error");
             }
         }
 

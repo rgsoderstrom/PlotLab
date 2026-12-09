@@ -27,6 +27,12 @@ namespace PLMain
         // CompleteBlocks - ready for execution
         private static readonly Dictionary<string, Block> CompleteBlocks = new Dictionary<string, Block> ();
 
+        // number of partial blocks. checked at start and end of scripts to catch some block formatting errors
+        public static int NumberPartialBlocks {get {return PartialBlocks.Count;}}
+
+        // clear all after an error
+        public static void Clear () {PartialBlocks.Clear (); CompleteBlocks.Clear ();}
+
         //*************************************************************************************
 
         // debug printing
@@ -112,7 +118,7 @@ namespace PLMain
                             str += "\n\n";
                         }
 
-                        Print (str);
+                        Print?.Invoke (str);
                         //EventLog.WriteLine (str);
                     }
 

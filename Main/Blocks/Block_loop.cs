@@ -76,8 +76,13 @@ namespace PLMain
 
                     BlockTerminationReason reason = ilp.ProcessString (ref answer, str);
 
-                    if (astr2.SupressPrinting == false && answer != null)
-                        Print (answer.ToString () + "\n");
+                    bool t1 = astr2.SupressPrinting == false;
+                    bool t2 = answer != null;
+                    bool t3 = answer is PLNull == false;
+                    bool t4 = answer is PLCanvasObject == false;
+
+                    if (t1 && t2 && t3 && t4)
+                        Print?.Invoke (answer.ToString () + "\n");
 
                     // if BreakEncountered passed up from the block just completed, his block terminates but
                     // any containing block does not need to take any special action

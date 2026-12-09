@@ -171,12 +171,15 @@ namespace FunctionLibrary
 
         static public PLVariable Display (PLVariable a)
         {
-            if (a is PLString str && str.Data != null && str.Data.Length > 1)
+            if (a is PLString str)
             {
-                if (str.Data [str.Data.Length - 1] == '\'') str.Data = str.Data.Substring (0, str.Data.Length - 1);
-                if (str.Data [0] == '\'') str.Data = str.Data.Substring (1, str.Data.Length - 1);
-
-                Print?.Invoke (str.Text + "\n");
+                if  (str.Data != null && str.Data.Length > 0)
+                { 
+                    if (str.Data [str.Data.Length - 1] == '\'') str.Data = str.Data.Substring (0, str.Data.Length - 1);
+                    if (str.Data [0] == '\'') str.Data = str.Data.Substring (1, str.Data.Length - 1);
+                    Print?.Invoke (str.Text + "\n");
+                }
+                // else print nothing
             }
 
             else if (a is PLRMatrix mat)
