@@ -133,7 +133,8 @@ namespace PLMain
                         }
                     #endif
 
-                    CompleteBlocks.Clear ();
+                 //   Print?.Invoke (CompleteBlocks.Count + " complete blocks\n");
+                //    CompleteBlocks.Clear (); //????????????????????????????
                 }
             }
 

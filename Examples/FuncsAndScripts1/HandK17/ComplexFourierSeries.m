@@ -7,7 +7,6 @@
 
 function [coefs] = ComplexFourierSeries (signal, t, numbHarmonics)
 
-
 % derived constants
 dt = t (2) - t (1);
 T  = t (end) - t (1);
@@ -21,10 +20,6 @@ for k = K,
 	arg = k * 2 * pi * f0 * t;
 	sinusoid  = cos (arg) - j * sin (arg);
 	integrand = signal .* sinusoid;
-
 	coefs (k+1) = (1 / T) * NumericalIntegration1 (integrand, dt);
-
-	% coef = (1 / T) * NumericalIntegration1 (integrand, dt);
-	% coefs (k+1) = coef;
 end
 
