@@ -30,6 +30,8 @@ namespace PLMain
         // number of partial blocks. checked at start and end of scripts to catch some block formatting errors
         public static int NumberPartialBlocks {get {return PartialBlocks.Count;}}
 
+        public static int NumberBlocks {get {return CompleteBlocks.Count + PartialBlocks.Count;}}
+
         // clear all after an error
         public static void Clear () {PartialBlocks.Clear (); CompleteBlocks.Clear ();}
 
@@ -133,8 +135,8 @@ namespace PLMain
                         }
                     #endif
 
-                 //   Print?.Invoke (CompleteBlocks.Count + " complete blocks\n");
-                //    CompleteBlocks.Clear (); //????????????????????????????
+                //    Print?.Invoke (CompleteBlocks.Count + " complete blocks\n");
+               //     CompleteBlocks.Clear (); //????????????????????????????
                 }
             }
 
