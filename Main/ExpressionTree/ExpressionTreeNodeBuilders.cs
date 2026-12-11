@@ -395,12 +395,6 @@ namespace PLMain
 
             string variableName = Operator;
 
-
-            PLVariable plv = Workspace.Get (variableName);
-            Type ty = plv.GetType ();
-
-
-
             TokenParsing parsing = new TokenParsing ();
             List<string> args = parsing.SplitSubmatrixArgs (Pair.Get2.AnnotatedText);
 
