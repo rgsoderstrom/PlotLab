@@ -602,8 +602,8 @@ namespace PLMain
             int lineStartIndex = TextPane.GetCharacterIndexFromLineIndex (lineIndex);
             int columnIndex = caretIndex - lineStartIndex;
 
-            BlockManager.Clear ();
-            Print (BlockManager.NumberBlocks + " blocks\n");
+            //BlockManager.Clear ();
+            //Print ("\n" + BlockManager.NumberBlocks + " blocks\n");
 
             if (columnIndex == 0) Print (Prompt);
             else                  Print ("\n" + Prompt);
