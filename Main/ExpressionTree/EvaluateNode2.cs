@@ -52,8 +52,28 @@ namespace PLMain
         {
             Value = Workspace.Get (variable);            
 
+
+            // check for operands. if any present, all must evaluate to 1
+            //  - someScalar (1, 1) is OK
+            //  - someScalar (2, 3) is an error
+
             if (Value is PLScalar)
+            { 
+                bool error = false;
+
+                foreach (ExpressionTreeNode node in Operands)
+                {
+                    PLVariable var = node.Value;
+
+                    if (var is PLDouble)  {if ((var as PLDouble).Data != 1)  error = true;}
+                    if (var is PLInteger) {if ((var as PLInteger).Data != 1) error = true;}
+                }
+
+                if (error)
+                    throw new Exception ("Scalar read as a matrix must have all Indices equal 1");
+
                 return;
+            }
 
             if (Operands.Count == 0)
                 return;    
