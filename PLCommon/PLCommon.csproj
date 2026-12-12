@@ -55,6 +55,7 @@
     <Compile Include="PLMatrix.cs" />
     <Compile Include="PLRMatrix.cs" />
     <Compile Include="PLVariable.cs" />
+    <Compile Include="PLVMatrix.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
