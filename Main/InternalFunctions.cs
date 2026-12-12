@@ -296,15 +296,15 @@ namespace PLMain
 
             foreach (PLVariable var in elements)
             {
-                if (var is PLDouble)
+                if (var is PLDouble || var is PLComplex)                     // COMBINE real & complex?
                     results.Set (0, nextCol++, var);
 
-                else if (var is PLComplex)
-                    results.Set (0, nextCol++, var);
+                //else if (var is PLComplex)
+                //    results.Set (0, nextCol++, var);
 
-                else if (var is PLRMatrix)
+                else if (var is PLMatrix)
                 {
-                    PLRMatrix src = var as PLRMatrix;
+                    PLMatrix src = var as PLMatrix;
 
                     for (int c=0; c<src.Cols; c++)
                     { 
@@ -315,9 +315,11 @@ namespace PLMain
 
                         nextCol++;
                     }
-
-                    
                 }
+
+                //else if (var is PLCMatrix)
+                //{
+                //}
             }
 
                 //for (int row=0; row<rows; row++)
