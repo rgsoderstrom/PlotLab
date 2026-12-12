@@ -256,52 +256,100 @@ namespace PLMain
             for (int i = 0; i<elements.Count; i++)
                 cols += elements [i].Cols;
 
+
+
+            // test all elements, not just [0]
+
+            // look for complex
+            //          real
+            //          else PLVariable
+
+            bool hasDouble  = false;
+            bool hasComplex = false;
+            bool hasOther   = false;
+
+            foreach (PLVariable plv in elements)
+            {
+                if      (plv is PLDouble)  hasDouble  = true;
+                else if (plv is PLComplex) hasComplex = true;
+                else if (plv is PLRMatrix) hasDouble  = true;
+                else if (plv is PLCMatrix) hasComplex = true;
+                else hasOther = true;
+            }
+
             PLMatrix results;
 
-            if (elements [0] is PLComplex || elements [0] is PLCMatrix)
+            if (hasOther == true)
+                results = new PLVMatrix (rows, cols);
+            
+            else if (hasComplex == true)
                 results = new PLCMatrix (rows, cols);
-            else
+            
+            else if (hasDouble)
                 results = new PLRMatrix (rows, cols);
 
-            for (int row=0; row<rows; row++)
+            else
+                throw new Exception ("Error constructing row vector");
+
+
+            int nextCol = 0;
+
+            foreach (PLVariable var in elements)
             {
-                int put = 0;
+                if (var is PLDouble)
+                    results.Set (0, nextCol++, var);
 
-                foreach (PLVariable var in elements)
+                else if (var is PLComplex)
+                    results.Set (0, nextCol++, var);
+
+                else if (var is PLRMatrix)
                 {
-                   PLMatrix mat;
+                    PLRMatrix src = var as PLRMatrix;
 
-                    if (var is PLDouble)
-                        mat = new PLRMatrix (var as PLDouble);
+                    for (int c=0; c<src.Cols; c++)
+                    { 
+                        for (int r=0; r<rows; r++) // src and results have same number of of rows
+                        {
+                            results.Set (r, nextCol, src.Get (r, c));
+                        }
 
-                    else if (var is PLInteger)
-                    {
-                        double d = (var as PLInteger).DataAsDouble;
-                        mat = new PLRMatrix (new PLDouble (d));
+                        nextCol++;
                     }
 
-                    else if (var is PLComplex)
-                        mat = new PLCMatrix (var as PLComplex);
-
-                    else if (var is PLMatrix)
-                        mat = var as PLMatrix;
-
-                    else
-                        throw new Exception ("Build RowVector, invalid operand: " + var.GetType () + " not supported");
-
-                    for (int j = 0; j<mat.Cols; j++)
-                    {
-                        PLVariable v = mat.Get (row, j);
-
-                        if (results is PLRMatrix && v is PLComplex)
-                            results = new PLCMatrix (results as PLRMatrix);
-
-                        results.Set (row, put++, v);
-                    }
+                    
                 }
             }
 
-            return results;
+                //for (int row=0; row<rows; row++)
+                //{
+                //    int put = 0;
+
+                //    foreach (PLVariable var in elements)
+                //    {
+                //        PLMatrix mat;
+
+                //        if (var is PLDouble)  mat = new PLRMatrix (var as PLDouble);
+
+                //        else if (var is PLInteger) {double d = (var as PLInteger).DataAsDouble;
+                //                                    mat = new PLRMatrix (new PLDouble (d));}
+
+                //        else if (var is PLComplex) mat = new PLCMatrix (var as PLComplex);
+
+                //        else mat = var as PLMatrix;
+
+                //        for (int j = 0; j<mat.Cols; j++)
+                //        {
+                //            PLVariable v = mat.Get (row, j);
+
+                //            if (results is PLRMatrix && v is PLComplex)
+                //                results = new PLCMatrix (results as PLRMatrix);
+
+                //            results.Set (row, put++, v);
+                //        }
+                //    }
+                //}
+
+                return results;
         }
 
         //*********************************************************************************************
