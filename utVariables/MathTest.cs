@@ -7,22 +7,23 @@ using System;
 using System.Collections.Generic;
 
 using PLCommon;
-
-//public delegate PLVariable PLFunction (PLVariable var);
-
 using CommonMath;
 
 namespace utVariables
 {
-    class Program
+    class MathTest
     {
-        static void Main (string [] args)
+        public void Run ()
         {
             // declare two of each:
             //    real matrix
             //    complex matrix
             //    real scalar
             //    complex scalar
+
+
+            // add PLVMatrix
+
 
             Matrix rm1 = new Matrix (3, 3); rm1.FillByRow (new double [] {3, 4,  5, 
                                                                           6, 7,  8, 

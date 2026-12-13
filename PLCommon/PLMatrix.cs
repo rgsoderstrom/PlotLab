@@ -119,6 +119,19 @@ namespace PLCommon
                     }
                 }
 
+                else if (this is PLVMatrix)
+                { 
+                    for (int i=0; i<Rows; i++)
+                    {
+                        for (int j=0; j<Cols; j++)
+                        {
+                        //    double dbl = (Get (i, j) as PLDouble).Data;
+                         //   textForNumbers [i, j] = DoubleToString (dbl);
+                            textForNumbers [i, j] = Get (i,j).ToString ();
+                        }
+                    }
+                }
+
                 else
                     throw new Exception ("Unsupported matrix type");
 

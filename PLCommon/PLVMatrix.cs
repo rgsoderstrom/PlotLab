@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-using CommonMath;
+using PLCommon;
 
 //
 // Matrix of any PLVariables
@@ -14,15 +14,45 @@ namespace PLCommon
 {
     public class PLVMatrix : PLMatrix
     {
-        public PLVariable [][] Data;
+        //
+        // implemented as a List<> of PLLists
+        //
+        private List<PLList>Data;
 
-        public PLVMatrix (int r, int c)
+        private int dataRows;
+        private int dataCols;
+
+
+
+        public PLVMatrix (int rows, int cols)
         {
-            Data = new PLVMatrix [r][];
+            dataRows = rows;
+            dataCols = cols;
 
-            for (int i=0; i<r; i++)
-                Data [i] = new PLVariable [c];
+            Data = new List<PLList> (Rows); 
+
+            for (int r=0; r<Rows; r++)
+            {
+                PLList nextRow = new PLList ();
+
+                for (int c=0; c<cols; c++)
+                    nextRow.Add (new PLDouble (c));   // ********** 
+
+                Data.Add (nextRow);
+            }
         }
+
+
+        public override int Rows {get {return dataRows;}}
+        public override int Cols {get {return dataCols;}}
+        public override int Size {get {return Rows * Cols;}}
+
+        public PLVariable this [int row, int col]  // zero-based indices
+        {
+            get {return Data [row][col];}
+            set {Data [row][col] = value;}
+        }
+
 
         public override PLVariable Get (int row, int col)
         {
@@ -60,5 +90,6 @@ namespace PLCommon
 
             return result;
         }
+
     }
 }
