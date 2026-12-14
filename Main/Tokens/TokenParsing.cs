@@ -37,7 +37,7 @@ namespace PLMain
         public TokenSet StringToTokens (AnnotatedString expression)
         {
             if (expression.NestingError)
-                throw new Exception ("Input expression nesting error: " + expression.Plain);
+                throw new Exception ("Paren or bracket nesting error: " + expression.Plain);
 
             TokenSet tokens = ParsingPassOne (expression);
             tokens = ParsingPassTwo (tokens);
