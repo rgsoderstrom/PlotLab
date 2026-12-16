@@ -41,6 +41,9 @@ namespace PLMain
                     if (LibraryManager.IsZeroArgFunction (astr.Plain))
                         return InputLineType.ZeroArgFunction;
 
+                    if (FileSystem.IsFunctionFile (astr.Plain))
+                        throw new Exception ("Function " + astr.Plain + " requires arguments");
+
                     if (Workspace.WhatIs (astr.Plain) == SymbolicNameTypes.Variable)
                         return InputLineType.VariableName;
 
