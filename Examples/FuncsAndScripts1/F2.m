@@ -7,20 +7,14 @@
 function [sum, prod] = f2 (aa, ...  % some of the line
                            bb)      % some more
 
-A = 10;
+disp ('Entering F2');
 
-sum  = aa + bb + A;
-prod = aa * bb * A;
+Q = 'F2';
 
-if sum > 20,
-	disp ('in f2, if stmt over writing sum');
-	sum = 123;
-	return
-end
+A = F3 (9);
 
-disp ('in f2, fall through over writing sum');
-sum = 456;
+sum  = aa + bb;
+prod = aa * bb;
 
-% disp (sprintf ('print inside F2, A = %d', A));
-
+disp ('Leaving F2');
 
