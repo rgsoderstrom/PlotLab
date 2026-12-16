@@ -232,45 +232,6 @@ namespace PLMain
                 caretLowerLimit     = TextPane.CaretIndex;
 
                 InputLineProcessor ip = new InputLineProcessor (Print);
-
-                /* bang
-                //
-                // Look for bang (i.e. !) followed by a number and maybe the letter 'p'. Number is index of command
-                // to recall. It is executed unless followed by :p. If so it is just printed for editing
-                //
-                //if (raw [0] == '!')
-                //{
-                //    try
-                //    {
-                //        string [] tokens = raw.Split (new char [] { '!', ':' }, StringSplitOptions.RemoveEmptyEntries);
-                //        int index = Convert.ToInt16 (tokens [0]);
-                //        string recalled = CommandLineHistory.History [index - 1];
-                //        raw = recalled;
-                //        Print (raw + "\n");
-                //        CommandLineHistory.Add (raw);
-                //        EventLog.WriteLine (raw);
-
-                //        if (tokens.Length > 1)
-                //        {
-                //            if (tokens [1] [0] == 'p')
-                //            {
-                //                return;
-                //            }
-                //            else
-                //            {
-                //                throw new Exception ("Only history option supported is \'p\', for Print. e.g.: !12:p");
-                //            }
-                //        }
-                //    }
-
-                //    catch (Exception ex)
-                //    {
-                //        Print ("Exception: " + ex.Message);
-                //        return;
-                //    }
-                //}
-                */
-
                 PLVariable ans = new PLNull ();
                 ip.ProcessString (ref ans, raw);
 
