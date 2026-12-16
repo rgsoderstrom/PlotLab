@@ -56,6 +56,9 @@ namespace PLMain
                     break;
 
 
+                if (tr == BlockTerminationReason.Error)
+                    return;
+
 
                 bool t1 = ans != null;
                 bool t2 = ans is PLNull == false;

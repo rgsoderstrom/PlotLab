@@ -16,7 +16,7 @@ using PLWorkspace;
 
 namespace PLMain
 {
-    public enum BlockTerminationReason {Completed, BreakEncountered, ContinueEncountered, ReturnEncountered};
+    public enum BlockTerminationReason {Completed, Error, BreakEncountered, ContinueEncountered, ReturnEncountered};
 
     public partial class InputLineProcessor
     {
@@ -156,6 +156,7 @@ namespace PLMain
             {
                 EventLog.WriteLine ("Error in ProcessString: " + ex.Message);
                 Print?.Invoke (ex.Message);
+                return BlockTerminationReason.Error;
             }
 
             return BlockTerminationReason.Completed;
