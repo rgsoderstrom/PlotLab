@@ -36,8 +36,8 @@ namespace PLCommon
                 PLList nextRow = new PLList ();
 
                 for (int c=0; c<cols; c++)
-                    nextRow.Add (new PLDouble (c));   // ********** 
-
+                    nextRow.Add (new PLDouble (0));   // placeholder. can be overwritten by 
+                                                      // any type derived from PLVariable
                 Data.Add (nextRow);
             }
         }
