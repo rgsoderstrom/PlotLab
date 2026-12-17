@@ -185,7 +185,7 @@ namespace PLMain
 
                 if (raw.Length == 0)
                 {
-                    Print ("\n");
+               //     Print ("\n");
                     return;
                 }
 
@@ -277,14 +277,11 @@ namespace PLMain
                 caretLowerLimit     = TextPane.CaretIndex;
             }
 
-            if (str == Prompt) 
-                EventLog.Write (str);
+            if (str == "\n" + Prompt || str == Prompt)
+                return;
 
-            else
-            { 
-                if (str.EndsWith ("\n")) EventLog.Write (str);
-                else                     EventLog.WriteLine (str);
-            }
+            if (str.EndsWith ("\n")) EventLog.Write (str);
+            else                     EventLog.WriteLine (str);
         }
 
         internal void EditablePrint (string str)

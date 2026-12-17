@@ -20,7 +20,7 @@ namespace PLWorkspace
         protected readonly Dictionary<string, BSFunction> Commands  = new Dictionary<string, BSFunction> ();
 
         internal readonly string Name;
-        internal static PrintFunction Print = Console.Write;
+        internal static PrintFunction Print;// = Console.Write;
 
         internal WorkspaceBaseClass (string name)
         {
@@ -169,8 +169,7 @@ namespace PLWorkspace
                     printString += var.Count + " elements";
                 }
 
-                pf (printString);
-                pf ("\n");
+                pf (printString + "\n");
             }
         }
 
