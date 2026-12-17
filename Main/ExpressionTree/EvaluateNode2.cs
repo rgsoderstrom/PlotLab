@@ -96,6 +96,8 @@ namespace PLMain
                 PLVariable select = Operands [0].Evaluate ();
 
                 PLRMatrix selectVect   = select as PLRMatrix;
+                PLVMatrix selectVect2  = select as PLVMatrix;
+
                 PLDouble  selectDouble = select as PLDouble;
                 PLString  selectString = select as PLString;
                 PLInteger selectInt    = select as PLInteger;
@@ -121,6 +123,25 @@ namespace PLMain
                     int i = selectInt.Data - 1;
                     Value = srcIsRowVector ? matValue.Get (0, i) : matValue.Get (i, 0);
                     return;
+                }
+
+                // if is a PLVMatrix try to convert it to a real matrix and fall through
+                // to that processing case
+                if (selectVect2 != null)
+                {
+                    selectVect = new PLRMatrix (selectVect2.Rows, selectVect2.Cols);
+
+                    for (int r=0; r<selectVect2.Rows; r++)
+                    {
+                        for (int c=0; c<selectVect2.Cols; c++)
+                        {
+                            PLVariable plv = selectVect2 [r, c];
+
+                            if      (plv is PLDouble)  selectVect [r, c] = (plv as PLDouble).Data;
+                            else if (plv is PLInteger) selectVect [r, c] = (plv as PLInteger).Data;
+                            else throw new Exception ("Selection indices must be doubles of integers");
+                        }
+                    }
                 }
 
                 if (selectVect != null)
@@ -153,12 +174,12 @@ namespace PLMain
                         }
                     }
 
-                    else throw new Exception ("Error extracting sub-matrix");
+                    else throw new Exception ("Error 1 extracting sub-matrix");
 
                     return;
                 }
 
-                throw new Exception ("Error extracting sub-matrix");
+                throw new Exception ("Error 2 extracting sub-matrix");
             }
 
             //************************************************************************

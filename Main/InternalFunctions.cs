@@ -296,11 +296,8 @@ namespace PLMain
 
             foreach (PLVariable var in elements)
             {
-                if (var is PLDouble || var is PLComplex)                     // COMBINE real & complex?
+                if (var is PLDouble || var is PLComplex)
                     results.Set (0, nextCol++, var);
-
-                //else if (var is PLComplex)
-                //    results.Set (0, nextCol++, var);
 
                 else if (var is PLMatrix)
                 {
@@ -317,41 +314,11 @@ namespace PLMain
                     }
                 }
 
-                //else if (var is PLCMatrix)
-                //{
-                //}
+                else if (results is PLVMatrix)
+                    results.Set (0, nextCol++, var);
             }
 
-                //for (int row=0; row<rows; row++)
-                //{
-                //    int put = 0;
-
-                //    foreach (PLVariable var in elements)
-                //    {
-                //        PLMatrix mat;
-
-                //        if (var is PLDouble)  mat = new PLRMatrix (var as PLDouble);
-
-                //        else if (var is PLInteger) {double d = (var as PLInteger).DataAsDouble;
-                //                                    mat = new PLRMatrix (new PLDouble (d));}
-
-                //        else if (var is PLComplex) mat = new PLCMatrix (var as PLComplex);
-
-                //        else mat = var as PLMatrix;
-
-                //        for (int j = 0; j<mat.Cols; j++)
-                //        {
-                //            PLVariable v = mat.Get (row, j);
-
-                //            if (results is PLRMatrix && v is PLComplex)
-                //                results = new PLCMatrix (results as PLRMatrix);
-
-                //            results.Set (row, put++, v);
-                //        }
-                //    }
-                //}
-
-                return results;
+            return results;
         }
 
         //*********************************************************************************************
