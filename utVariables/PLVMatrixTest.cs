@@ -18,6 +18,13 @@ namespace utVariables
             mat1 [1,2] = new PLString ("yes");
 
             Console.WriteLine (mat1);
+
+            PLVariable var1 = mat1 [1,0];
+
+            if (var1 is PLString) 
+                Console.WriteLine ("is string, " + (var1 as PLString).ToString ());
+            else
+                Console.WriteLine ("nope, is " + (var1.GetType ()));
         }
 
     }
