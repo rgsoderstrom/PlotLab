@@ -1,18 +1,12 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.IO;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 using PLCommon;
+using PLFileSystem;
 using PLMain;
 using PLWorkspace;
-using PLFileSystem;
-
 //using PLLibrary;
-
-//using static System.Net.Mime.MediaTypeNames;
 
 namespace utTokens
 {
@@ -30,7 +24,7 @@ namespace utTokens
         enum TestToRun {AnnotatedString, AnnotatedStringAppend, AnnotatedStringSet,
                         TokenParsing, TokenUtils};
 
-        private static readonly TestToRun test = TestToRun.AnnotatedStringSet;
+        private static readonly TestToRun test = TestToRun.TokenParsing;
 
         //***********************************************************************
 
@@ -98,7 +92,9 @@ namespace utTokens
                 //****************************************************************
                 //****************************************************************
 
-                FileSystem.AddPath (@"D:\From_C_Visual Studio 2022\Visual Studio 2022\Projects\PlotLab\Examples\FuncsAndScripts1");
+                // valid for LG laptop
+
+                FileSystem.AddPath (@"C:\Users\rgsod\Documents\Visual Studio 2026\Projects\PlotLab\Examples\FuncsAndScripts1");
 
                 //****************************************************************
                 //****************************************************************
