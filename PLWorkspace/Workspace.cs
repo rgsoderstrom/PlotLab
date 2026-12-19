@@ -130,9 +130,9 @@ namespace PLWorkspace
 
         static public SymbolicNameTypes WhatIs (string str)
         {
-            SymbolicNameTypes type = Current.WhatIs (str); // check Current first, ...
+            SymbolicNameTypes type = Current.WhatIs (str); // check Current workspace first, ...
 
-            if (type == SymbolicNameTypes.Unknown) // ... and if it doesn't know, check Global
+            if (type == SymbolicNameTypes.Unknown) // ... and if not there check Global
                 type = Global.WhatIs (str);
 
             return type;
