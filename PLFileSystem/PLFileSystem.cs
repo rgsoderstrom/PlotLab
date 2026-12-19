@@ -214,7 +214,7 @@ namespace PLFileSystem
         //******************************************************************************************
         //******************************************************************************************
 
-        private static FileTypes WhatIs (string name)
+        public static FileTypes WhatIs (string name)
         {
             FileTypes fileType = FileTypes.Unknown;
             string fullName = "";
