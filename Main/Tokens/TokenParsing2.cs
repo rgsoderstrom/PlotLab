@@ -24,6 +24,7 @@ namespace PLMain
 
         private static readonly List<ParsingStep> ParsingSteps = new List<ParsingStep> ()
         {
+            LookForEqualSign,       // and mark alphanumerics as left or right of equal
             LookupAlphanumerics,    // Assign a more specific type to an Alphanumeric
             IdentifyParens,         // grouping, function args, sub matrix
             IdentifyBrackets,       // by separator: :, ;, etc.
@@ -52,6 +53,54 @@ namespace PLMain
             }
 
             return Results;
+        }
+
+        //*************************************************************************************************
+
+        // label alphanumerics as left or right of an equal sign
+
+        private static TokenSet LookForEqualSign (TokenSet initial, out bool saveFlag)
+        {
+            saveFlag = false;
+
+            //
+            // first see if there is an equal sign. if not just return
+            //
+            bool equalSignFound = false;
+            int equalSignIndex = -1;
+
+            for (int i=0; i<initial.Count; i++)
+            {
+                if (initial [i].Type == TokenType.EqualSign)
+                {
+                    equalSignFound = true;
+                    equalSignIndex = i;
+                    break;
+                }
+            }
+
+            if (equalSignFound == false)
+                return initial;
+
+            //
+            // look for any alphanumerics. Mark them as LHS or RHS
+            //
+
+            TokenSet edited = new TokenSet ("MarkAlphasLeftOrRight");
+
+            for (int i=0; i<initial.Count; i++)
+            {
+                if (initial [i].Type == TokenType.Alphanumeric)
+                {
+                    if      (i < equalSignIndex) {edited.Add (new Token (TokenType.AlphanumericLHS, initial [i].AnnotatedText));}
+                    else if (i > equalSignIndex) {edited.Add (new Token (TokenType.AlphanumericRHS, initial [i].AnnotatedText));}
+                    saveFlag = true;
+                }
+                else
+                    edited.Add (initial [i]);
+            }
+
+            return edited;
         }
 
         //*************************************************************************************************
@@ -122,55 +171,79 @@ namespace PLMain
 
             for (int i = 0; i<initial.Count; i++)
             {
-                if (initial [i].Type == TokenType.Alphanumeric)
-                {
-                    string str = initial [i].AnnotatedText.Plain;
-                    saveFlag = true;
+                bool isAlphanumeric = initial [i].Type == TokenType.Alphanumeric
+                                   || initial [i].Type == TokenType.AlphanumericLHS
+                                   || initial [i].Type == TokenType.AlphanumericRHS;
 
-                    SymbolicNameTypes whatIs = Workspace.WhatIs (str);
-
-                    if (whatIs != SymbolicNameTypes.Unknown)
-                    {
-                        switch (whatIs)
-                        {
-                            case SymbolicNameTypes.Variable:
-                                edited.Add (new Token (TokenType.VariableName, initial [i].AnnotatedText));
-                                break;
-
-                            case SymbolicNameTypes.Function:
-                                edited.Add (new Token (TokenType.Function, initial [i].AnnotatedText));
-                                break;
-
-                            case SymbolicNameTypes.WorkspaceCommand:
-                                throw new Exception ("Unexpected Workspace Command: " + str);
-                                //break;
-
-                            default:
-                                throw new Exception ("Unsupported token type: " + str);
-                        }
-                    }
-
-                    else if (LibraryManager.WhatIs (str) == SymbolicNameTypes.Function)
-                        edited.Add (new Token (TokenType.Function, initial [i].AnnotatedText));
-
-                    else if (FileSystem.IsFunctionFile (initial [i].AnnotatedText.Plain))
-                        edited.Add (new Token (TokenType.FunctionFile, initial [i].AnnotatedText));
-
-                    // a script name must be the only token on a line
-                    else if (FileSystem.IsScriptFile (initial [i].AnnotatedText.Plain))
-                    { 
-                        if (initial.Count == 1)
-                            edited.Add (new Token (TokenType.ScriptFile, initial [i].AnnotatedText));
-                        else
-                            throw new Exception ("Script file '" + initial [i].AnnotatedText.Plain + "' used like a function");
-                    }
-                    else
-                        edited.Add (new Token (TokenType.Undefined, initial [i].AnnotatedText));
-                }
-
-                else // token type not alphanumeric, so just move it to new list
+                if (isAlphanumeric == false) 
                 {
                     edited.Add (initial [i]);
+                }
+
+                else
+                { 
+                    saveFlag = true;
+
+                    string str = initial [i].AnnotatedText.Plain;
+
+                    SymbolicNameTypes workspaceType  = Workspace.WhatIs (str);
+                    SymbolicNameTypes libraryType    = LibraryManager.WhatIs (str);
+                    FileTypes         fileSystemType = FileSystem.WhatIs (str);
+
+                    bool isFunction = workspaceType  == SymbolicNameTypes.Function 
+                                   || libraryType    == SymbolicNameTypes.Function
+                                   || fileSystemType == FileTypes.FunctionFile;
+
+                    switch (initial [i].Type)
+                    {
+                        case TokenType.AlphanumericLHS:
+                        { 
+                            // allowed: undefined, defined variable
+                         //   if (workspaceType == SymbolicNameTypes.Variable)
+                                edited.Add (new Token (TokenType.VariableName, initial [i].AnnotatedText));
+                          //  else
+                         //       edited.Add (initial [i]);
+                            break;
+                        }
+
+                        case TokenType.AlphanumericRHS:
+                        {
+                            // allowed: defined variable, function name
+                            if (isFunction)
+                                edited.Add (new Token (TokenType.Function, initial [i].AnnotatedText));
+                            else
+                                edited.Add (new Token (TokenType.VariableName, initial [i].AnnotatedText));
+
+                            //if (workspaceType == SymbolicNameTypes.Variable)
+                            //    edited.Add (new Token (TokenType.VariableName, initial [i].AnnotatedText));
+
+                            //else if (isFunction)
+                            //    edited.Add (new Token (TokenType.Function, initial [i].AnnotatedText));
+
+                            //else
+                            //{ 
+                            // //   edited.Clear
+                            //    throw new Exception ("Undefined token " + initial [i].AnnotatedText.Plain + " on RHS");
+                            //}
+
+                            break;
+                        }
+
+                        case TokenType.Alphanumeric:
+                        { 
+                            // allowed: defined variable, script name, function name
+                            if (workspaceType == SymbolicNameTypes.Variable)
+                                edited.Add (new Token (TokenType.VariableName, initial [i].AnnotatedText));
+                    
+                            else if (isFunction)
+                                edited.Add (new Token (TokenType.Function, initial [i].AnnotatedText));
+
+                            break;
+                        }
+
+                        default:
+                            break;
+                    }
                 }
             }
 
@@ -524,7 +597,7 @@ namespace PLMain
 
                         else
                         { 
-                            throw new Exception ("Zero-arg .m file functions not allowed");
+                            throw new Exception ("Zero-arg .m file function " + initial [i].AnnotatedText.Plain +  " not allowed here");
                             //initial [i].Type = TokenType.ZeroArgFunction;
                             //edited.Add (initial [i]);
                         }

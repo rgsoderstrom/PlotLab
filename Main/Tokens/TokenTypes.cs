@@ -27,6 +27,8 @@ namespace PLMain
         TwoCharOperator,
 
         // possibly revised to one of these on second pass
+        AlphanumericLHS,    // on left hand side of equal sign
+        AlphanumericRHS,    // on right  "   "   "   "     "
         BinaryOperator,
         UnaryOperator,
         VariableName,

@@ -293,8 +293,12 @@ namespace utTokens
 
             Print ("");
 
-            foreach (TokenSet ts in parser.History)
-                Print (ts.ToString ());
+            // Show all history
+            //foreach (TokenSet ts in parser.History)
+            //    Print (ts.ToString ());
+
+            // Show just final results
+            Print (parser.Results.ToString ());
 
             return true;
         }
