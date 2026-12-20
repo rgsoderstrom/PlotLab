@@ -38,14 +38,16 @@ namespace PLMain
                 // if it's a single word, check commands, variables and scripts
                 if (astr.SingleWord)
                 {
+                    // run this test first. gives higher priority to variables if
+                    // there is a name collision
+                    if (Workspace.WhatIs (astr.Plain) == SymbolicNameTypes.Variable)
+                        return InputLineType.VariableName;
+
                     if (LibraryManager.IsZeroArgFunction (astr.Plain))
                         return InputLineType.ZeroArgFunction;
 
                     if (FileSystem.IsFunctionFile (astr.Plain))
                         throw new Exception ("Function " + astr.Plain + " requires arguments");
-
-                    if (Workspace.WhatIs (astr.Plain) == SymbolicNameTypes.Variable)
-                        return InputLineType.VariableName;
 
                     if (FileSystem.IsScriptFile (astr.Plain))
                         return InputLineType.ScriptFile;
