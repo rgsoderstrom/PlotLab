@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Xml.Linq;
 
 using PLFileSystem;
 
@@ -14,13 +15,16 @@ namespace utFileSystem
         {
             try
             { 
-                FileSystem.Open (PrintFunction);
+                FileSystem.Print = PrintFunction;
+                FileSystem.Open ();
 
                 Console.WriteLine ("Base: " + FileSystem.BaseDirectory);
                 Console.WriteLine ("Scripts: " + FileSystem.ScriptDirectory);
                 Console.WriteLine ("Current: " + FileSystem.CurrentDirectory);
 
-                FileSystem.CurrentDirectory = @"D:\From_C_Visual Studio 2022\Visual Studio 2022\Projects\PlotLab";
+                // must be absolute path here. relative path logic in SystemFunctions.Cd ()
+                FileSystem.CurrentDirectory = @"C:\Users\rgsod\Documents\PlotLabV2\Scripts\thomas\Chap10";
+
                 Console.WriteLine ("Current: " + FileSystem.CurrentDirectory);
             }
 
