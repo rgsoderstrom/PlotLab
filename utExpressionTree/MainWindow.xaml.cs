@@ -106,8 +106,8 @@ namespace utExpressionTree
 
                             //**********************************************************************
 
-                            ExpressionTree.ShowParsingTokens = false;
-                            ExpressionTree.ShowExprTree = false;
+                            ExpressionTree.ShowParsingTokens = true;
+                            ExpressionTree.ShowExprTree = true;
 
                             ExpressionTree tree = new ExpressionTree (annotated);
 
@@ -125,6 +125,7 @@ namespace utExpressionTree
 
                 inputFile.Close ();
                 Print ("\n");
+                Workspace.Print = Print;
                 Workspace.RunCommand ("dump");
             }
             
