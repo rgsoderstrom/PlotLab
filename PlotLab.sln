@@ -77,6 +77,9 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "utVariables", "utVariables\utVariables.csproj", "{3819F209-7184-4DDE-95DA-53F2D7788FB9}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "utFileSystem", "utFileSystem\utFileSystem.csproj", "{26FA9A25-701B-4E3E-A662-685F2DDD5759}"
+	ProjectSection(ProjectDependencies) = postProject
+		{DA28C2EF-EBBA-4C54-8E46-5B9E13842E8E} = {DA28C2EF-EBBA-4C54-8E46-5B9E13842E8E}
+	EndProjectSection
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
