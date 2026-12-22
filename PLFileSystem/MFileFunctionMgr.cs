@@ -6,21 +6,6 @@ namespace PLFileSystem
 {
     static public class MFileFunctionMgr
     {
-
-     ////   static Dictionary<string, MFileFunctionProcessor> MFileCache = new Dictionary<string, MFileFunctionProcessor> ();
-
-     //   public static MFileFunctionProcessor ParseMFile (string funcName, string fullName)
-     //   {
-     //       MFileFunctionProcessor proc = new MFileFunctionProcessor (funcName, fullName);
-     ////     MFileCache.Add (funcName, proc);
-     //       return proc;
-     //   }
-
-     //   public static void ClearCache ()
-     //   {
-     // //      MFileCache.Clear ();
-     //   }
-
         //*****************************************************************************
         //
         // IsMFileFunction - opens passed-in file and checks for correct function syntax
