@@ -19,8 +19,8 @@ namespace PLMain
         {
             switch (functionName.ToLower ())
             {
-                case "f1": nextOutput = f1Output; break;
-                case "f2": nextOutput = f2Output; break;
+                case "f1stub": nextOutput = f1Output; break;
+                case "f2stub": nextOutput = f2Output; break;
 
                 default: throw new Exception ("Function " + functionName + " not supported by FunctionProcessor stub");
             }
