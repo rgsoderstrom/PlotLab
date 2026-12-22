@@ -110,23 +110,23 @@ namespace PLFileSystem
         //   - cwd is searched first, then SearchPath, starting with newest addition (at the
         //     front of the list) and back to startup directory (at the end of the list)
         //
-        public static bool NameSearch (string name, ref string fullName)
+        public static bool NameSearch (string baseName, ref string fullName)
         {
-            string full = currentDirectory + "\\" + name + ".m";
+            string nameWithExtension = baseName.Contains (".") ? baseName : (baseName + ".m");
 
-            if (File.Exists (full))
+            fullName = currentDirectory + "\\" + nameWithExtension;
+
+            if (File.Exists (fullName))
             {
-                fullName = full;
                 return true;
             }
 
-            foreach (string d in searchPath)
+            foreach (string pathDir in searchPath)
             {
-                full = d + "\\" + name + ".m";
+                fullName = pathDir + "\\" + nameWithExtension;
 
-                if (File.Exists (full))
+                if (File.Exists (fullName))
                 {
-                    fullName = full;
                     return true;
                 }
             }
