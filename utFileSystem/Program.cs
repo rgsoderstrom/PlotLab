@@ -23,9 +23,18 @@ namespace utFileSystem
                 Console.WriteLine ("Current: " + FileSystem.CurrentDirectory);
 
                 // must be absolute path here. relative path logic in SystemFunctions.Cd ()
-                FileSystem.CurrentDirectory = @"C:\Users\rgsod\Documents\PlotLabV2\Scripts\thomas\Chap10";
+                //FileSystem.CurrentDirectory = @"C:\Users\rgsod\Documents\PlotLabV2\Scripts\thomas\Chap10";
 
-                Console.WriteLine ("Current: " + FileSystem.CurrentDirectory);
+                //Console.WriteLine ("Current: " + FileSystem.CurrentDirectory);
+
+                FileSystem.AddPath (@"C:\Users\rgsod\Documents\Visual Studio 2026\Projects\PlotLab\Examples\FuncsAndScripts1");
+
+                string fname = "t1.m";
+                bool test1 = FileSystem.IsFunctionFile (fname);
+                bool test2 = FileSystem.IsScriptFile (fname);
+
+                Console.WriteLine (fname + " " + test1 + " " + test2);
+
             }
 
             catch (Exception ex)
