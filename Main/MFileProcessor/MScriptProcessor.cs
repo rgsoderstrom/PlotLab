@@ -8,9 +8,9 @@ using PLWorkspace;
 
 namespace PLMain
 {
-    public class ScriptProcessor : MFileProcessor
+    public class MScriptProcessor : MFileProcessor
     {
-        public ScriptProcessor (string scriptName) : base (scriptName)
+        public MScriptProcessor (string scriptName) : base (scriptName)
         {
         }
     }

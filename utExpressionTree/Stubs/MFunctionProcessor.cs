@@ -8,14 +8,14 @@ using PLCommon;
 
 namespace PLMain
 {
-    internal class FunctionProcessor
+    internal class MFunctionProcessor
     {
         static readonly PLList f1Output = new PLList () {new PLDouble (111)};
         static readonly PLList f2Output = new PLList () {new PLDouble (11), new PLDouble (22)};
 
         readonly PLList nextOutput = f2Output;
 
-        internal FunctionProcessor (string functionName)
+        internal MFunctionProcessor (string functionName)
         {
             switch (functionName.ToLower ())
             {
