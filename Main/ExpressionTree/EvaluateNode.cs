@@ -7,6 +7,7 @@ using System.Threading.Tasks;
 using PLCommon;
 using PLWorkspace;
 using PLLibrary;
+using PLFileSystem;
 
 namespace PLMain
 {
@@ -97,7 +98,7 @@ namespace PLMain
             //***********************************************
 
             // Load and run the function
-            FunctionProcessor processor = new FunctionProcessor (functionName);
+            MFunctionProcessor processor = new MFunctionProcessor (functionName);
             PLVariable outputs = processor.Run (actualInputsParameters);
 
             //***********************************************
@@ -287,6 +288,11 @@ namespace PLMain
 
                 else if (Workspace.IsFunction (Operator))
                     Value = Workspace.EvaluateFunction (Operator, args);
+
+                //else if (FileSystem.IsFunctionFile (Operator))
+                //{ 
+                //    Value = FunctionProcessor.
+                //}
 
                 else
                     throw new Exception ("Can't find function " + Operator);
