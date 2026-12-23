@@ -15,6 +15,6 @@ else
 end
 
 % disp ('F3 error');
-z = p ^ 3;
+% z = p ^ 3;
 
 disp ('leaving F3');

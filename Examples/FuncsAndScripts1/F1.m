@@ -8,9 +8,11 @@ disp ('Entering F1');
 
 Q = 'F1';
 
-[s, p] = F2 (7, 9);
+% [s, p] = F2 (7, 9);
 
-A = [s p]';
+% A = [s p]';
+
+A = b * c;
 
 disp ('Leaving F1');
 

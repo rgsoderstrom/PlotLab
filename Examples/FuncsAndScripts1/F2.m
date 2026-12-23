@@ -9,9 +9,9 @@ function [sum, prod] = f2 (aa, ...  % some of the line
 
 disp ('Entering F2');
 
-Q = 'F2';
+% Q = 'F2';
 
-A = F3 (9);
+% A = F3 (9);
 
 sum  = aa + bb;
 prod = aa * bb;
