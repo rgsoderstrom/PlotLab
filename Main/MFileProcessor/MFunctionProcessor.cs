@@ -7,7 +7,7 @@ using PLWorkspace;
 
 namespace PLMain
 {
-    internal class FunctionProcessor : MFileProcessor
+    internal class MFunctionProcessor : MFileProcessor
     {
         //*******************************************************
 
@@ -19,7 +19,7 @@ namespace PLMain
 
         //*******************************************************
 
-        public FunctionProcessor (string scriptName) : base (scriptName)
+        public MFunctionProcessor (string scriptName) : base (scriptName)
         {
             // function [a, b, c] = f1 (a,  % comment
             //                          b); % comment

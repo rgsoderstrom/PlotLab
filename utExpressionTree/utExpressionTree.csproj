@@ -105,7 +105,7 @@
     <Compile Include="..\Main\InternalFunctions.cs">
       <Link>InternalFunctions.cs</Link>
     </Compile>
-    <Compile Include="Stubs\FunctionProcessor.cs" />
+    <Compile Include="Stubs\MFunctionProcessor.cs" />
     <Page Include="MainWindow.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>

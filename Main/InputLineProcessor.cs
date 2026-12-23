@@ -122,7 +122,7 @@ namespace PLMain
                                     break;
 
                                 case InputLineType.ScriptFile:
-                                    ScriptProcessor script = new ScriptProcessor (astr2.Plain);
+                                    MScriptProcessor script = new MScriptProcessor (astr2.Plain);
                                     script.Run ();
                                     break;
 

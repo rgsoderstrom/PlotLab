@@ -29,7 +29,7 @@ namespace PLMain
         {
             InputLineProcessor.Print = Print;
             SystemFunctions.Print = Print;
-            ScriptProcessor.Print = Print;
+            MScriptProcessor.Print = Print;
             FileSystem.Print = Print;
             Block.SetPrintFunction (Print);
 
