@@ -157,7 +157,13 @@ namespace PLMain
                     List<string> args = parser.SplitBracketArgs_Comma (tokens [0].AnnotatedText);
 
                     foreach (string str in args)
+                    { 
+                        // create variables that will be over writen.
+                        // workaround for bug to be fixed later
+                        PLDouble t = new PLDouble (str, 0);
+                        Workspace.Add (t);
                         Operands.Add (new ExpressionTreeNode (str));
+                    }
                 }
                 break;
 
