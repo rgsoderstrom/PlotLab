@@ -39,6 +39,8 @@ namespace PLWorkspace
         // Add () - add to Current workspace
         static public void Add (PLVariable var)  
         {
+            //Common.EventLog.WriteLine ("adding " + var.Name + " to " + workSpaceStack.Peek ().Name);
+
             Current.Add (var);
         }
 
@@ -57,6 +59,8 @@ namespace PLWorkspace
         // Get () - read and return a variable
         static public PLVariable Get (string name) 
         {
+            //Common.EventLog.WriteLine ("getting " + name + " from " + workSpaceStack.Peek ().Name);
+
             PLVariable plv = null;
 
             if (Current.Get (name, ref plv)) return plv; // check Current first. if not there check global 
@@ -76,6 +80,8 @@ namespace PLWorkspace
                                  List<string> currentNames, 
                                  List<string> localNames)
         {
+            //Common.EventLog.WriteLine ("push1 " + name);
+
             if (workSpaceStack.Count > 100)
                 throw new Exception ("Workspace stack overflow");
 
@@ -84,6 +90,8 @@ namespace PLWorkspace
 
         static public void Push (string name)
         {
+            //Common.EventLog.WriteLine ("push2 " + name);
+
             if (workSpaceStack.Count > 100)
                 throw new Exception ("Workspace stack overflow");
 
@@ -94,6 +102,8 @@ namespace PLWorkspace
 
         static public void Pop (List<string> callersNames, List<string> functionsNames)
         {
+            //Common.EventLog.WriteLine ("pop1 " + workSpaceStack.Peek ().Name);
+
             if (workSpaceStack.Count == 1)
                 throw new Exception ("Workspace stack underflow, attempt to pop base workspace");
 
@@ -106,6 +116,7 @@ namespace PLWorkspace
 
         static public void Pop ()
         {
+            //Common.EventLog.WriteLine ("pop2 " + workSpaceStack.Peek ().Name);
             workSpaceStack.Pop ();
         }
 
