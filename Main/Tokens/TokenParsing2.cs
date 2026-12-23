@@ -210,7 +210,12 @@ namespace PLMain
                         {
                             // allowed: defined variable, function name
                             if (isFunction)
-                                edited.Add (new Token (TokenType.Function, initial [i].AnnotatedText));
+                            {
+                                if (fileSystemType == FileTypes.FunctionFile)
+                                    edited.Add (new Token (TokenType.FunctionFile, initial [i].AnnotatedText));
+                                else
+                                    edited.Add (new Token (TokenType.Function, initial [i].AnnotatedText));
+                            }
                             else
                                 edited.Add (new Token (TokenType.VariableName, initial [i].AnnotatedText));
 
