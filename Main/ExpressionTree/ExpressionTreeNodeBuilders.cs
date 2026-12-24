@@ -404,6 +404,9 @@ namespace PLMain
             TokenParsing parsing = new TokenParsing ();
             List<string> args = parsing.SplitSubmatrixArgs (Pair.Get2.AnnotatedText);
 
+            if (args.Count > 2)
+                throw new Exception ("Too many indices for variable: " + variableName);
+
             //for (int i=0; i<args.Count; i++)
             //    Console.WriteLine (i + ": " + args [i].Plain);
 
@@ -413,33 +416,77 @@ namespace PLMain
             PLVariable pcols = Workspace.EvaluateFunction ("cols", variableName);
             int cols = (pcols as PLInteger).Data;
 
-            bool IsMatrix    = rows >  1 && cols >  1;
-            bool IsRowVector = rows == 1;
+         // bool IsMatrix    = rows >  1 && cols >  1;
+            bool IsRowVector = rows == 1 && cols > 1;
             bool IsColVector = rows >  1 && cols == 1;
+            bool IsVector    = IsRowVector || IsColVector;
 
-            if (IsRowVector || IsColVector)
+            // read vectors as if they are 2D matrices. if user supplies 2 args, subsequent
+            // code will verify the extra avaluates to 1
+            if (IsVector && args.Count == 1)
             {
-                if (args.Count != 1)
-                    throw new Exception ("Extract from vector requires one arg: " + variableName);
+                if (IsRowVector)
+                    args.Insert (0, "1");
 
-                string str = args [0];
-                Operands.Add (new ExpressionTreeNode (str));
+                else // must be col vector
+                    args.Add ("1");
             }
 
-            else if (IsMatrix)
-            {
-                if (args.Count == 2)
-                {
-                    Operands.Add (new ExpressionTreeNode (args [0]));
-                    Operands.Add (new ExpressionTreeNode (args [1]));
-                }
-
-                else 
-                    throw new Exception ("Extract from matrix requires two args: " + variableName);
-            }
-
-            else
-                throw new Exception ("DDD Error extracting submatrix from: " + variableName);
+            Operands.Add (new ExpressionTreeNode (args [0]));
+            Operands.Add (new ExpressionTreeNode (args [1]));
         }
     }
 }
+
+        //    if (IsRowVector)
+        //    {
+        //        int selectIndex = 0;
+
+        //        // if 2 args, first must evaluate to 1
+        //        if (args.Count == 2)
+        //        {
+        //            selectIndex = 1;
+        //            string str2 = args [0];
+        //            ExpressionTreeNode node = new ExpressionTreeNode (str2);
+        //            PLVariable nodeValue = node.Value;
+
+        //            if (nodeValue is PLScalar)
+        //            { 
+        //                if ((nodeValue as PLScalar).DataAsDouble != 1)
+        //                    throw new Exception ("If two args used for row vector, first must be scalar 1: " + variableName);
+        //            }
+        //            else
+        //                throw new Exception ("If two args used for row vector, first must be 1: " + variableName);
+        //        }
+
+        //        string str = args [selectIndex];
+        //        Operands.Add (new ExpressionTreeNode (str));
+        //    }
+
+        //    else if (IsColVector)
+        //    {
+        //        if (args.Count != 1)
+        //            throw new Exception ("Extract from vector requires one arg: " + variableName);
+
+        //        string str = args [0];
+        //        Operands.Add (new ExpressionTreeNode (str));
+        //    }
+
+        //    else if (IsMatrix)
+        //    {
+        //        if (args.Count == 2)
+        //        {
+        //            Operands.Add (new ExpressionTreeNode (args [0]));
+        //            Operands.Add (new ExpressionTreeNode (args [1]));
+        //        }
+
+        //        else 
+        //            throw new Exception ("Extract from matrix requires two args: " + variableName);
+        //    }
+
+        //    else
+        //        throw new Exception ("DDD Error extracting submatrix from: " + variableName);
+        //}
+    //}
+//}
+
