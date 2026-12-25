@@ -243,6 +243,9 @@ namespace PLMain
                             else if (isFunction)
                                 edited.Add (new Token (TokenType.Function, initial [i].AnnotatedText));
 
+                            else
+                                edited.Add (new Token (initial [i].Type, initial [i].AnnotatedText));
+
                             break;
                         }
 
