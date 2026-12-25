@@ -64,24 +64,27 @@ namespace utTokens
 
                 // Write some test data directly into Workspace
 
-                CommonMath.Matrix bm = new CommonMath.Matrix (1, 5);
-                bm.FillByRow (new double [] {91, 92, 93, 94, 95});
+                PLDouble a = new PLDouble ("a", 321);
+                Workspace.Add (a);
 
-                PLMatrix b = new PLRMatrix (bm);
-                b.Name = "b";
-                Workspace.Add (b);
+                //CommonMath.Matrix bm = new CommonMath.Matrix (1, 5);
+                //bm.FillByRow (new double [] {91, 92, 93, 94, 95});
 
-                //********************
+                //PLMatrix b = new PLRMatrix (bm);
+                //b.Name = "b";
+                //Workspace.Add (b);
 
-                CommonMath.Matrix cm = new CommonMath.Matrix (4, 5);
-                cm.FillByRow (new double [] {11, 12, 13, 14, 15, 
-                                             21, 22, 23, 24, 25, 
-                                             31, 32, 33, 34, 35, 
-                                             41, 42, 43, 44, 45});
+                ////********************
 
-                PLMatrix c = new PLRMatrix (cm);
-                c.Name = "c";
-                Workspace.Add (c);
+                //CommonMath.Matrix cm = new CommonMath.Matrix (4, 5);
+                //cm.FillByRow (new double [] {11, 12, 13, 14, 15, 
+                //                             21, 22, 23, 24, 25, 
+                //                             31, 32, 33, 34, 35, 
+                //                             41, 42, 43, 44, 45});
+
+                //PLMatrix c = new PLRMatrix (cm);
+                //c.Name = "c";
+                //Workspace.Add (c);
 
                 //********************
 
@@ -294,11 +297,11 @@ namespace utTokens
             Print ("");
 
             // Show all history
-            //foreach (TokenSet ts in parser.History)
-            //    Print (ts.ToString ());
+            foreach (TokenSet ts in parser.History)
+                Print (ts.ToString ());
 
             // Show just final results
-            Print (parser.Results.ToString ());
+            //Print (parser.Results.ToString ());
 
             return true;
         }
