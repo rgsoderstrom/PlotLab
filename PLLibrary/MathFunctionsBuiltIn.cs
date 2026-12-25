@@ -453,7 +453,7 @@ namespace FunctionLibrary
 
             if (list != null)
             {
-                if (list.Count > 2) throw new Exception ("zeros argument error");
+                if (list.Count > 2) throw new Exception ("zeros argument error 1");
 
                 if (list.Count == 2)
                 {
@@ -464,7 +464,7 @@ namespace FunctionLibrary
                         rows = (int) (list [0] as PLDouble).Data;
 
                     else 
-                        throw new Exception ("ones argument error");
+                        throw new Exception ("zeros argument error 2");
 
                     if (list [1] is PLInteger)
                         cols = (list [1] as PLInteger).Data;
@@ -473,7 +473,7 @@ namespace FunctionLibrary
                         cols = (int) (list [1] as PLDouble).Data;
 
                     else 
-                        throw new Exception ("ones argument error");
+                        throw new Exception ("zeros argument error 3");
                 }
             }
 
@@ -493,10 +493,12 @@ namespace FunctionLibrary
 
             if (list != null)
             {
-                if (list.Count > 2) throw new Exception ("ones argument error");
+                if (list.Count > 2) throw new Exception ("ones argument error 1");
 
                 if (list.Count == 2)
                 {
+                    string ty = list [0].GetType ().ToString ();
+
                     if (list [0] is PLInteger)
                         rows = (list [0] as PLInteger).Data;
 
@@ -504,7 +506,7 @@ namespace FunctionLibrary
                         rows = (int) (list [0] as PLDouble).Data;
 
                     else 
-                        throw new Exception ("ones argument error");
+                        throw new Exception ("ones argument error 2");
 
                     if (list [1] is PLInteger)
                         cols = (list [1] as PLInteger).Data;
@@ -513,7 +515,7 @@ namespace FunctionLibrary
                         cols = (int) (list [1] as PLDouble).Data;
 
                     else 
-                        throw new Exception ("ones argument error");
+                        throw new Exception ("ones argument error 3");
                 }
             }
 
