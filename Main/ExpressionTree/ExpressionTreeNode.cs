@@ -102,12 +102,13 @@ namespace PLMain
                             BuildNodeFrom_Numeric (tokens);
                             break;
 
-                        //case TokenType.FunctionName:
-                       // case TokenType.FunctionWithArgs:
                         case TokenType.Undefined:
                         case TokenType.VariableName:  // symbolic name for a variable or constant
                             BuildNodeFrom_VariableName (tokens);
                             break;
+
+                        case TokenType.Alphanumeric:
+                            throw new Exception ("Not found: " + tokens [0].AnnotatedText.Plain);
 
                         case TokenType.Operator:
                             BuildNodeFrom_Operator (tokens);
