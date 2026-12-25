@@ -46,6 +46,38 @@ namespace PLMain
         }
 
         //*******************************************************************************************
+
+        private List<int> ExpandSelection (PLVariable select)
+        { 
+            List<int> selection = new List<int> ();
+
+            PLRMatrix selectVect    = select as PLRMatrix; // actually a vector
+            PLDouble  selectDouble  = select as PLDouble;
+            PLInteger selectInteger = select as PLInteger;
+
+            //PLString  selectString = select as PLString;
+
+            if (selectVect  != null) 
+            {
+                for (int i = 0; i<selectVect.Size; i++) 
+                    selection.Add ((int) selectVect [i] - 1); 
+            }
+
+            else if (selectDouble != null) 
+                selection.Add ((int) selectDouble.Data - 1); 
+
+            else if (selectInteger != null) 
+                selection.Add (selectInteger.Data - 1); 
+
+            //if (selectString != null) {for (int i = 0; i<maximum; i++) selection.Add (i); }
+
+            else
+                throw new Exception ("Unsupported sub-matrix selection type: " + select.GetType ());
+
+            return selection;
+        }
+
+
         //*******************************************************************************************
 
         private void GetVariable (string variable)
@@ -191,25 +223,8 @@ namespace PLMain
                 PLVariable selectRows = Operands [0].Evaluate ();
                 PLVariable selectCols = Operands [1].Evaluate ();
 
-                PLRMatrix selectRowsVect  = selectRows as PLRMatrix; // actually a vector
-                PLDouble  selectRowScalar = selectRows as PLDouble;
-                PLString  selectRowString = selectRows as PLString;
-
-                List<int> rows = new List<int> ();
-
-                if (selectRowsVect  != null) {for (int i = 0; i<selectRowsVect.Size; i++) rows.Add ((int) selectRowsVect [i] - 1); }
-                if (selectRowScalar != null) {rows.Add ((int) selectRowScalar.Data - 1); }
-                if (selectRowString != null) {for (int i = 0; i<matValue.Rows; i++) rows.Add (i); }
-
-                PLRMatrix selectColsVect = selectCols as PLRMatrix; // actually a vector
-                PLDouble selectColScalar = selectCols as PLDouble;
-                PLString selectColString = selectCols as PLString;
-
-                List<int> cols = new List<int> ();
-
-                if (selectColsVect  != null) {for (int i = 0; i<selectColsVect.Size; i++) cols.Add ((int) selectColsVect [i] - 1); }
-                if (selectColScalar != null) {cols.Add ((int) selectColScalar.Data - 1); }
-                if (selectColString != null) {for (int i = 0; i<matValue.Cols; i++) cols.Add (i); }
+                List<int> rows = ExpandSelection (selectRows);
+                List<int> cols = ExpandSelection (selectCols);
 
                 if (Value is PLRMatrix) Value = new PLRMatrix (rows.Count, cols.Count);
                 else                    Value = new PLCMatrix (rows.Count, cols.Count);
