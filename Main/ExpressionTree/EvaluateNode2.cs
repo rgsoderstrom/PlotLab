@@ -226,15 +226,27 @@ namespace PLMain
                 List<int> rows = ExpandSelection (selectRows);
                 List<int> cols = ExpandSelection (selectCols);
 
-                if (Value is PLRMatrix) Value = new PLRMatrix (rows.Count, cols.Count);
-                else                    Value = new PLCMatrix (rows.Count, cols.Count);
-
-                for (int r=0; r<rows.Count; r++)
+                if (rows.Count == 1 && cols.Count == 1)
                 {
-                    for (int c=0; c<cols.Count; c++)
+                    if (Value is PLRMatrix) 
+                        Value = new PLDouble (matValue.Get (0, 0));
+
+                    else                    
+                        Value = new PLComplex (matValue.Get (0,0));
+                }
+
+                else
+                { 
+                    if (Value is PLRMatrix) Value = new PLRMatrix (rows.Count, cols.Count);
+                    else                    Value = new PLCMatrix (rows.Count, cols.Count);
+
+                    for (int r=0; r<rows.Count; r++)
                     {
-                        PLVariable v = matValue.Get (rows [r], cols [c]);
-                        (Value as PLMatrix).Set (r, c, v);
+                        for (int c=0; c<cols.Count; c++)
+                        {
+                            PLVariable v = matValue.Get (rows [r], cols [c]);
+                            (Value as PLMatrix).Set (r, c, v);
+                        }
                     }
                 }
             }
