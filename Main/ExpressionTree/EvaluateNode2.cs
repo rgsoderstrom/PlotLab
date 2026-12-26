@@ -229,10 +229,10 @@ namespace PLMain
                 if (rows.Count == 1 && cols.Count == 1)
                 {
                     if (Value is PLRMatrix) 
-                        Value = new PLDouble (matValue.Get (0, 0));
+                        Value = new PLDouble (matValue.Get (rows [0], cols [0]));
 
                     else                    
-                        Value = new PLComplex (matValue.Get (0,0));
+                        Value = new PLComplex (matValue.Get (rows [0], cols [0]));
                 }
 
                 else
