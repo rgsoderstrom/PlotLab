@@ -171,7 +171,7 @@ namespace PLMain
 
                             if      (plv is PLDouble)  selectVect [r, c] = (plv as PLDouble).Data;
                             else if (plv is PLInteger) selectVect [r, c] = (plv as PLInteger).Data;
-                            else throw new Exception ("Selection indices must be doubles of integers");
+                            else throw new Exception ("Selection indices must be doubles or integers");
                         }
                     }
                 }
