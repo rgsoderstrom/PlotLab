@@ -6,15 +6,10 @@ using System.Windows.Controls;
 using System.Windows.Input;
 
 using Common;
-
 using PLCommon;
-
 using PLFileSystem;
-
 using PLLibrary;
-
 using PLSystem;
-
 using PLWorkspace;
 
 using static PLMain.CommandLineHistory;
@@ -116,7 +111,7 @@ namespace PLMain
         private void Window_Closed (object sender, EventArgs e)
         {
             CommandLineHistory.Close ((bool) EditHistory.IsChecked);
-            EventLog.Close ();
+            EventLog.Close ((bool) EditLogFile.IsChecked);
 
             Application.Current?.Shutdown ();
         }
@@ -565,6 +560,8 @@ namespace PLMain
 
             if (columnIndex == 0) Print (Prompt);
             else                  Print ("\n" + Prompt);
+
+         // TextPane.Focus ();
         }
 
         //****************************************************************************************************
