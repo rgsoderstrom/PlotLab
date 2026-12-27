@@ -7,7 +7,7 @@ for width = Widths,
 % width = 40;
 
 	disp (width);
-	z = ones (1, width);
+	% z = ones (1, width);
 	
 	% disp (color)
 	% disp (colorIndex)

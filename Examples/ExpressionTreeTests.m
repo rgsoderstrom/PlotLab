@@ -6,9 +6,14 @@
 %	b = vector
 %   c = matrix
 
+	% b;
+	L = length (b);
+	b (4);
+	b (L - 1);
+	
 	% qwe = atan2 (b, 2 * b);
 	% AAA = F1stub (123);
-	[sum, prod] = f2stub (10, 20);	
+	% [sum, prod] = f2stub (10, 20);	
 	% b (2) = 789;
 	
 	% [11 12 13 14 15 ; 21 22 23 24 25 ; 31 32 33 34 35 ; 41 42 43 44 45];
