@@ -7,6 +7,7 @@ using System;
 
 using Common;
 using PLCommon;
+using PLWorkspace;
 
 namespace PLMain
 {
@@ -43,6 +44,8 @@ namespace PLMain
 
             bool done = false;
 
+            //Common.EventLog.WriteLine ("Running. Test string: " + testString);
+
             while (done == false)
             { 
                 // run the test before each loop
@@ -62,6 +65,8 @@ namespace PLMain
                 { 
                     string str = astr2.Plain;
 
+                    //Common.EventLog.WriteLine ("  Loop statement: " + str);
+
                     if (str == "return")
                         return BlockTerminationReason.Completed;
 
@@ -75,6 +80,8 @@ namespace PLMain
                         break;
 
                     BlockTerminationReason reason = ilp.ProcessString (ref answer, str);
+
+                    //Workspace.RunCommand ("dump");
 
                     bool t1 = astr2.SupressPrinting == false;
                     bool t2 = answer != null;

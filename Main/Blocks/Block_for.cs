@@ -1,10 +1,8 @@
-﻿using System;
+﻿
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 using PLCommon;
+using PLWorkspace;
 
 namespace PLMain
 {
@@ -58,6 +56,11 @@ namespace PLMain
             CountVar = CountVarBase + N;
             CasesVar = CasesVarBase + N;
 
+            //Common.EventLog.WriteLine ("for loop " + name + " names:");
+            //Common.EventLog.WriteLine ("GetVar: " + GetVar);
+            //Common.EventLog.WriteLine ("CountVar: " + CountVar);
+            //Common.EventLog.WriteLine ("CasesVar: " + CasesVar);
+
             return GetVar + " <= " + CountVar + ";";
           //return "while " + GetVar + " <= " + CountVar + ",";
         }
@@ -87,12 +90,18 @@ namespace PLMain
             astr2 = new AnnotatedString (GetVar + " = 1;");
             InitializationCode.Add (astr2);
 
+            //Common.EventLog.WriteLine ("InitializatonCode: ");
+            //foreach (AnnotatedString str in InitializationCode) Common.EventLog.WriteLine ("  " + str.Plain);
+
             // a = cases (get);
             string loopVariable = loopArgs.Substring (0, index).Trim ();
             astr2 = new AnnotatedString (loopVariable + " = " + CasesVar + " (" + GetVar + ");");
             Add (astr2);
 
             CleanupCode.Add (new AnnotatedString ("clear " + CasesVar + " " + CountVar + " " + GetVar));
+
+            //Common.EventLog.WriteLine ("CleanupCode: ");
+            //foreach (AnnotatedString str in CleanupCode) Common.EventLog.WriteLine ("  " + str.Plain);
         }
 
         //******************************************************************************
@@ -111,8 +120,16 @@ namespace PLMain
             PLVariable unused = null;            
 
             // run initialization
+            
+            //Common.EventLog.WriteLine ("Run InitializatonCode");
+            
             foreach (AnnotatedString astr in InitializationCode)
+            { 
                 ilp.ProcessString (ref unused, astr.Plain);
+                //Common.EventLog.WriteLine (unused.ToString () + " = " + astr.Plain);
+            }
+
+            //Workspace.RunCommand ("whos");
 
             // run loop code
             BlockTerminationReason reason = base.Run ();
