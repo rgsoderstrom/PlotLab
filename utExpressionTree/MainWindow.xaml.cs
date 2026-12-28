@@ -1,24 +1,14 @@
 ﻿
 
 using System;
-using System.Collections.Generic;
 using System.IO;
-using System.Linq.Expressions;
-using System.Reflection;
 using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Media;
 
 using Common;
-
 using FunctionLibrary;
-
 using PLCommon;
-
 using PLFileSystem;
-
 using PLMain;
-
 using PLWorkspace;
 
 namespace utExpressionTree
@@ -36,6 +26,7 @@ namespace utExpressionTree
         {
             InitializeComponent ();
             EventLog.Open (@"..\..\log.txt");
+            EventLog.WriteLine ("utExpressionTree log");
             IOFunctions.Print = Print;
         }
 
@@ -57,26 +48,34 @@ namespace utExpressionTree
 
                 // Write some test data directly into Workspace
 
-                CommonMath.Matrix bm = new CommonMath.Matrix (1, 5);
-                bm.FillByRow (new double [] {91, 92, 93, 94, 95});
+                CommonMath.Matrix am = new CommonMath.Matrix (3, 4);
+                am.FillByRow (new double [] {0, 0, 0, 0,
+                                             0, 0, 0, 0,
+                                             0, 0, 0, 0});
+
+                PLMatrix a = new PLRMatrix (am) {Name = "a"};
+                Workspace.Add (a);
+
+                //********************
+
+                CommonMath.Matrix bm = new CommonMath.Matrix (1, 4);
+                bm.FillByRow (new double [] {1, 2, 3, 4});
 
                 PLMatrix b = new PLRMatrix (bm) {Name = "b"};
                 Workspace.Add (b);
 
                 //********************
 
-                CommonMath.Matrix cm = new CommonMath.Matrix (4, 5);
-                cm.FillByRow (new double [] {11, 12, 13, 14, 15, 
-                                             21, 22, 23, 24, 25, 
-                                             31, 32, 33, 34, 35, 
-                                             41, 42, 43, 44, 45});
+                //CommonMath.Matrix cm = new CommonMath.Matrix (4, 5);
+                //cm.FillByRow (new double [] {11, 12, 13, 14, 15, 
+                //                             21, 22, 23, 24, 25, 
+                //                             31, 32, 33, 34, 35, 
+                //                             41, 42, 43, 44, 45});
 
-                PLMatrix c = new PLRMatrix (cm) {Name = "c"};
-                Workspace.Add (c);
+                //PLMatrix c = new PLRMatrix (cm) {Name = "c"};
+                //Workspace.Add (c);
 
                 // Set working directory to location of test m-files
-
-
                 FileSystem.CurrentDirectory = @"..\..\..\Examples\FuncsAndScripts1";                
 
                 //****************************************************************
@@ -106,8 +105,10 @@ namespace utExpressionTree
 
                             //**********************************************************************
 
-                            ExpressionTree.ShowParsingTokens = true;
-                            ExpressionTree.ShowExprTree = true;
+                            ExpressionTree.ShowParsingTokens = false;
+                            ExpressionTree.ShowExprTree = false;
+
+                            Common.EventLog.WriteLine ("Test case: " + annotated.Plain);
 
                             ExpressionTree tree = new ExpressionTree (annotated);
 
