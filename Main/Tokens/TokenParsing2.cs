@@ -740,7 +740,7 @@ namespace PLMain
                         string newCols = "";
                         
                         if (colsContainsEnd)    newCols = initialCols.Replace ("end", "(cols (" + name + "))");
-                        else if (colsJustColon) newCols = "1 : (cols (" + name + "))";
+                        else if (colsJustColon) newCols = "1 : cols (" + name + ")";
                         else                    newCols = initialCols;
 
                         //Console.WriteLine (initialRows);
@@ -763,6 +763,9 @@ namespace PLMain
 
                 get += 1;
             }
+
+            while (get < initial.Count)
+                edited.Add (initial [get++]);
 
             return edited;
         }
