@@ -43,6 +43,8 @@ namespace PLMain
         //
         public ExpressionTreeNode (AnnotatedString expr)
         {
+            //Common.EventLog.WriteLine ("ExpressionTreeNode ctor from astr: " + expr.Plain);
+
             TokenParsing parsing = new TokenParsing ();
             TokenSet tokens = parsing.StringToTokens (expr);
 
@@ -57,6 +59,8 @@ namespace PLMain
 
         ExpressionTreeNode (TokenSet tokens)
         {
+            //Common.EventLog.WriteLine ("ExpressionTreeNode ctor from TokenSet");
+
             ConstructorCommon (tokens);
             Compact ();
         }
@@ -70,6 +74,11 @@ namespace PLMain
         //
         void ConstructorCommon (TokenSet tokens)
         {
+            //Common.EventLog.WriteLine ("ConstructorCommon tokens:");
+
+            //foreach (IToken tk in tokens)
+                //Common.EventLog.WriteLine ("  " + tk.ToString ());
+
             if (NodeCounter++ > 1000)
             {
                 throw new Exception ("Too many nodes in expression tree");

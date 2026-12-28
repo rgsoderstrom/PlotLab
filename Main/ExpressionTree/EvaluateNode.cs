@@ -18,6 +18,8 @@ namespace PLMain
 
         public PLVariable Evaluate ()//IWorkspace workspace)
         {
+            //Common.EventLog.WriteLine ("ExpressionTreeNode.Evaluate: " + Operator);
+
             if (ValueValid)
                 return Value;
 

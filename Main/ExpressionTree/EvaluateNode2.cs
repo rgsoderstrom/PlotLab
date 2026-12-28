@@ -51,16 +51,30 @@ namespace PLMain
         { 
             List<int> selection = new List<int> ();
 
-            PLRMatrix selectVect    = select as PLRMatrix; // actually a vector
+            PLRMatrix selectRVect   = select as PLRMatrix; // actually a vector
+            PLVMatrix selectVVect   = select as PLVMatrix;
             PLDouble  selectDouble  = select as PLDouble;
             PLInteger selectInteger = select as PLInteger;
 
-            //PLString  selectString = select as PLString;
-
-            if (selectVect  != null) 
+            if (selectRVect  != null) 
             {
-                for (int i = 0; i<selectVect.Size; i++) 
-                    selection.Add ((int) selectVect [i] - 1); 
+                for (int i = 0; i<selectRVect.Size; i++) 
+                    selection.Add ((int) selectRVect [i] - 1); 
+            }
+
+            else if (selectVVect  != null) 
+            {
+                for (int i = 0; i<selectVVect.Size; i++)
+                {
+                    int index = -1;
+                    PLVariable plv = selectVVect [0, i];
+
+                    if      (plv is PLInteger) index = (plv as PLInteger).Data;
+                    else if (plv is PLDouble)  index = (plv as PLDouble).DataAsInteger;
+                    else throw new Exception ("Unsupported sub-matrix selection type: " + plv.GetType ());
+
+                    selection.Add (index - 1); 
+                }
             }
 
             else if (selectDouble != null) 
@@ -68,8 +82,6 @@ namespace PLMain
 
             else if (selectInteger != null) 
                 selection.Add (selectInteger.Data - 1); 
-
-            //if (selectString != null) {for (int i = 0; i<maximum; i++) selection.Add (i); }
 
             else
                 throw new Exception ("Unsupported sub-matrix selection type: " + select.GetType ());
@@ -84,13 +96,11 @@ namespace PLMain
         {
             Value = Workspace.Get (variable);            
 
-
-            // check for operands. if any present, all must evaluate to 1
-            //  - someScalar (1, 1) is OK
-            //  - someScalar (2, 3) is an error
-
             if (Value is PLScalar)
             { 
+            // for a scalar check for operands. if any present, all must evaluate to 1
+            //  - someScalar (1, 1) is OK
+            //  - someScalar (2, 3) is an error
                 bool error = false;
 
                 foreach (ExpressionTreeNode node in Operands)
@@ -231,14 +241,18 @@ namespace PLMain
                     if (Value is PLRMatrix) 
                         Value = new PLDouble (matValue.Get (rows [0], cols [0]));
 
-                    else                    
+                    else if (Value is PLCMatrix) 
                         Value = new PLComplex (matValue.Get (rows [0], cols [0]));
+
+                    else // PLVMatrix 
+                        Value = matValue.Get (rows [0], cols [0]);
                 }
 
                 else
                 { 
-                    if (Value is PLRMatrix) Value = new PLRMatrix (rows.Count, cols.Count);
-                    else                    Value = new PLCMatrix (rows.Count, cols.Count);
+                    if      (Value is PLRMatrix) Value = new PLRMatrix (rows.Count, cols.Count);
+                    else if (Value is PLCMatrix) Value = new PLCMatrix (rows.Count, cols.Count);
+                    else                         Value = new PLVMatrix (rows.Count, cols.Count);
 
                     for (int r=0; r<rows.Count; r++)
                     {
@@ -357,6 +371,8 @@ namespace PLMain
             ExpressionTreeNode LHS = Operands [0]; // left hand side
             ExpressionTreeNode RHS = Operands [1]; // right hand side
 
+            //Common.EventLog.WriteLine ("Operator_Equal");
+
             //***********************************************************************
 
             // [out1, out2] = someFunction (in1, in2, in3);
@@ -402,6 +418,7 @@ namespace PLMain
 
             if (isSubmatrixOverwrite)
             {
+                //Common.EventLog.WriteLine ("submatrix overwrite " + lhsName);
                 OverwriteExistingMatrix (lhsName);
                 Value = Workspace.Get (lhsName);
                 return;

@@ -24,6 +24,8 @@ namespace PLMain
 
             try
             { 
+                //Common.EventLog.WriteLine ("ExpressionTree ctor: " + expression.Plain);
+
                 SupressPrinting = expression.SupressPrinting;
 
                 tree = new ExpressionTreeNode (expression);
