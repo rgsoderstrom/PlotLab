@@ -1,4 +1,5 @@
 
+
 % NumericalIntegration1.m
 
 % Simpson's 1/3 rule, from Google's AI Summary
@@ -32,9 +33,12 @@ weightByOne  = [first, last];
 weightByFour = (first + 1) : 2 : (last - 1);
 weightByTwo  = (first + 2) : 2 : (last - 2);
 
+% whos
+
 % disp (sprintf ('weight 1: %d', weightByOne));
 % disp (sprintf ('weight 4: %d', weightByFour));
 % disp (sprintf ('weight 2: %d', weightByTwo));
+% disp (sprintf ('length y: %d', length (y))); 
 
 summation = 0;
 summation = summation + sum (y (weightByOne));
