@@ -6,84 +6,123 @@
 
 % pulse train of fig. 17-8
 
-T = 0.4; % time for 1 period
+T = 0.5; % time for 1 period
 f0 = 1 / T;
 
-t0  = T / 6; % time of rising edge
-
-N = 257;
+% N is number of time domain points
+N = 257;         
 t = linspace (0, T, N);
 dt = t (2) - t (1);
 
+rising = 80; % index of rising edge
+Widths = [40 35 30 25]; % in samples
+
 %%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-% one period of pulse train
+% generate time signals
 
-rising = round (t0 / dt);       % index of rising edge
-% if rising == 0, rising = 1; end
+timeDomain = zeros (N, length (Widths));
 
-Widths = [40 30 20 10]; %40 : -5 : 5; % in samples
-% color = ['r', 'g', 'b', 'k'];
+for n = 1:length (Widths),
+	width = Widths (n);
+	falling = rising + width; % index of falling edge 
 
-figure (1) ; clf ; hold on
+	timeDomain (rising:falling, n) = ones (width, 1);
+end
+
+% return
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% calculate Fourier series
+
+K = 10; % number of coefficients to calculate
+
+freqDomain = zeros (K + 1, length (Widths));
+
+for n = 1:length (Widths),
+	signal = timeDomain (:, n);
+	signal2 = signal';
+	coefs = ComplexFourierSeries (signal2, t, K);
+	freqDomain (:, n) = coefs';
+end
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% plot time series
+
+colors = ['r', 'g', 'b', 'k'];
+colorIndex = 1;
+
+figure (1) ; clf ; hold on ; title ('time series');
+
+for n = 1:length (Widths),
+	plot (t, timeDomain (:, n), colors (colorIndex));
+	
+	colorIndex = colorIndex + 1;
+	
+	if colorIndex > length (colors),
+		colorIndex = 1;
+	end
+end
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% plot frequency domain
+
 figure (2) ; clf ; hold on
 
 colorIndex = 1;
-color = 'r';
 
-for width = Widths,
-	falling = rising + width; % index of falling edge 
+mags = mag (freqDomain);
+plot (mags (:,1))
+plot (mags (:,2))
+plot (mags (:,3))
+plot (mags (:,4))
 
-	signal = zeros (1, N);
-	signal (rising:falling) = ones (1, width);
+% for width = Widths,
+	% falling = rising + width; % index of falling edge 
 
-	figure (1) ; 
-	plot (t, signal); 
+	% signal = zeros (1, N);
+	% signal (rising:falling) = ones (1, width);
 
-	K = 15;
+	% figure (1) ; 
+	% plot (t, signal); 
 
-	coefs = ComplexFourierSeries (signal, t, K);
+	% K = 7;
 
-	freqs = f0 * (0 : 1 : length (coefs) - 1);
+	% coefs = ComplexFourierSeries (signal, t, K);
+	% freqs = f0 * (0 : 1 : length (coefs) - 1);
+	% figure (2) ; 
 
-	figure (2) ; 
-
-	% if colorIndex == 1,
-		% color = 'r';
-		% colorIndex = colorIndex + 1;
-	% elseif colorIndex == 2,
-		% color = 'g';
-		% colorIndex = colorIndex + 1;
-	% elseif colorIndex == 3,
-		% color = 'b';
-		% colorIndex = colorIndex + 1;
-	% else
-		% color = 'k';
-		% colorIndex = 1;
+	% % disp (color)
+	% % disp (colorIndex)
+	
+	% switch colorIndex
+		% case 1
+			% % color = 'r';
+			% colorIndex = colorIndex + 1;
+		% case 2
+			% % color = 'g';
+			% colorIndex = colorIndex + 1;
+		% case 3
+			% % color = 'b';
+			% colorIndex = colorIndex + 1;
+		% case 4
+			% % color = 'k';
+			% colorIndex = 1;
 	% end
 
-	% disp (color)
-	% disp (colorIndex)
+	% tau = (width/(N-1)) * T;
+	% f1 = 1 / tau;
+	% % 
+
+	% color = colors (colorIndex);
 	
-	switch colorIndex
-		case 1
-			color = 'r';
-			colorIndex = colorIndex + 1;
-		case 2
-			color = 'g';
-			colorIndex = colorIndex + 1;
-		case 3
-			color = 'b';
-			colorIndex = colorIndex + 1;
-		case 4
-			color = 'k';
-			colorIndex = 1;
-	end
-
-
-	plot (freqs, mag (coefs), color); % , '*', 'Size', 0.2) ; 
-	% hold on
-end
+	% % plot (f1, 0, '*', 'Size', 0.2) ; 
+	% plot (freqs, mag (coefs), color); % , '*', 'Size', 0.2) ; 
+	% % hold on
+% end
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%
 
