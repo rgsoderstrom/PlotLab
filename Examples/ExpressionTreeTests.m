@@ -2,21 +2,21 @@
 
 % ExpressionTreeTests
 
-% defined in MainWindow
-%	b = vector
-%   c = matrix
+% see MainWindow.xaml.cs for pre-defined data
 
+	% a;
 	% b;
-	L = length (b);
-	b (4);
-	b (L - 1);
+	% a (1, 1:4) = b;
+	% a (1, :) = b;
+	% a (1, 1 : (cols (a))) = b;
+	% a (1, 1:(cols(a))) = b;
 	
 	% qwe = atan2 (b, 2 * b);
 	% AAA = F1stub (123);
 	% [sum, prod] = f2stub (10, 20);	
 	% b (2) = 789;
 	
-	% [11 12 13 14 15 ; 21 22 23 24 25 ; 31 32 33 34 35 ; 41 42 43 44 45];
+	[11 12 13 14 15 ; 21 22 23 24 25 ; 31 32 33 34 35 ; 41 42 43 44 45];
 	% [(1, 10, 100) ; (2, 20, 200) ; (3, 30, 300)]
 	% [1 : 10 : 30 ; 2 : 10 : 30]
 	% [1, 10, 100 ; 2, 20, 200 ; 3, 30, 300]
