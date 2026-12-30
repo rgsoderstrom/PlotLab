@@ -69,7 +69,10 @@ namespace PLMain
                 }
             }
 
-            // see if the first word is a system command
+            // see if the first word is a defined variable
+            if (Workspace.WhatIs (FirstWord) == SymbolicNameTypes.Variable)
+                return InputLineType.ExpressionTree;
+
             if (SystemFunctions.WhatIs (FirstWord) == SymbolicNameTypes.SystemCommand)
                 return InputLineType.SystemCommand;
 
