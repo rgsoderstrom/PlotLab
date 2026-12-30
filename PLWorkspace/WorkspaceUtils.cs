@@ -86,7 +86,7 @@ namespace PLWorkspace
                                                  int tlcRow, int tlcCol, // 1-based
                                                  PLVariable newData)     // new data to overwrite some of old
         {
-            // get data currently in workspace and do some size chexks
+            // get data currently in workspace and do some size checks
             PLVariable oldData = null; // the target, matrix or vector
             bool found = ws.Get (name, ref oldData);
 
@@ -94,10 +94,17 @@ namespace PLWorkspace
                 throw new Exception ("Failed to find " + name + " in workspace " + ws.Name);
 
             if (tlcRow < 1 || tlcCol < 1 || tlcRow > oldData.Rows || tlcCol > oldData.Cols)
-                throw new Exception ("Starting index of matrix overwrite outside of original matrix");
+                throw new Exception ("Starting index of matrix overwrite outside of original matrix " + name);
 
             if (tlcRow + newData.Rows > oldData.Rows + 1 || tlcCol + newData.Cols > oldData.Cols + 1)
-                throw new Exception ("Attempt to write outside of matrix " + name);
+            {
+                string targetSize = " size (" + oldData.Rows + " ," + oldData.Cols + ")";
+                string sourceSize = " size (" + newData.Rows + " ," + newData.Cols + ")";
+
+                string msg = "Attempt to write outside of matrix " + name + targetSize + " with data" + sourceSize;
+
+                throw new Exception (msg);
+            }
 
             //***************************************************************************
             
