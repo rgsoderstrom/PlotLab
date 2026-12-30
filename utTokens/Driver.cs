@@ -64,15 +64,15 @@ namespace utTokens
 
                 // Write some test data directly into Workspace
 
-                PLDouble a = new PLDouble ("a", 321);
-                Workspace.Add (a);
+                PLDouble get = new PLDouble ("get", 321);
+                Workspace.Add (get);
 
-                //CommonMath.Matrix bm = new CommonMath.Matrix (1, 5);
-                //bm.FillByRow (new double [] {91, 92, 93, 94, 95});
+                CommonMath.Matrix bm = new CommonMath.Matrix (1, 5);
+                bm.FillByRow (new double [] {91, 92, 93, 94, 95});
 
-                //PLMatrix b = new PLRMatrix (bm);
-                //b.Name = "b";
-                //Workspace.Add (b);
+                PLMatrix b = new PLRMatrix (bm);
+                b.Name = "b";
+                Workspace.Add (b);
 
                 ////********************
 

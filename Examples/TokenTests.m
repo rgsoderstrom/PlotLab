@@ -90,7 +90,10 @@
 		 
 	
 	# TokenParsing
-	a (6);
+	a = length (b);
+	length (b);
+	% get = get + 1;
+	% a (6);
 	% x >= 3;	
 	% f1 = x + 7;
 	% z = f1 (8);
