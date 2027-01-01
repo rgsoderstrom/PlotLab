@@ -13,7 +13,7 @@ function [results] = NumericalIntegration1 (y, dx)
 N = length (y);
 
 if N < 5,
-	disp ('integrate.m - too few points, requires at least 5');
+	disp ('integration - too few points, requires at least 5');
 	results = 0;
 	return;
 end
@@ -21,7 +21,7 @@ end
 evenNumberOfIntervals = (floor (N / 2) * 2 ~= N);
 
 if evenNumberOfIntervals == false,
-	disp ('integrate.m - requires an odd number of input points');
+	disp ('integration - requires an odd number of input points');
 	results = 0;
 	return;
 end

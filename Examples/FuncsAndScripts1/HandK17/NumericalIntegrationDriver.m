@@ -1,27 +1,25 @@
 
-% test driver for integrate function
+% NumericalIntegrationDriver.m - test driver for integrate function
 
-t0 = 0;
-T  = 2*pi;
-N  = 65; % number of points, must be odd and 5 or more
+x0 = 2; 	% start
+x1 = 3;		% end
+N  = 65;	% number of points, must be odd and 5 or more
 	
 figure (1) ; clf ;
 
-x = linspace (t0, T, N);
-dx = (T - t0) / (N - 1); % interval width
+x = linspace (x0, x1, N);
+dx = x (2) - x (1); % interval width
 
-% y = x .* x;
+y = x .* x;
 
-n = 1;
-k = 1;
+% n = 1;
+% k = 2;
 
-y1 = sin (n * x);
-y2 = sin (k * x);
-y  = y1 .* y2;
-
-clear res stat
+% y1 = sin (n * x);
+% y2 = sin (k * x);
+% y  = y1 .* y2;
 
 clf 
 plot (x, y) ; hold on ; plot (x, y, '*', 'r', 'Size', dx / 6);
-res = integrate (y, dx);
-disp (sprintf ('Results = %3.3f', res));
+results = NumericalIntegration1 (y, dx);
+disp (sprintf ('Results = %3.3f', results));
