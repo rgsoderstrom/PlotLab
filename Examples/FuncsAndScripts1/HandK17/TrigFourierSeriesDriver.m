@@ -14,23 +14,18 @@ dt = t (2) - t (1);
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-% % ramp
-% rampLength = length (t) / 2;
-% signal = linspace (0, 1, rampLength);
+% add a few sinusoids
+freqs  = [1 2 3] * f0;
+ampls  = [4 2 1];
+phases = [0 90 0] * pi / 180;
 
-% padLength = length (t) - length (signal);
-% signal    = [signal (zeros (1, padLength))];
+signal = zeros (1, N);
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-% rectified sinusoid
-
-signal = cos (2 * pi * f0 * t);
-
-for n = 1:length (signal)
-	if signal (n) < 0,
-		signal (n) = 0;
-	end
+for k = 1:length (freqs),
+	freq = freqs (k);
+	ampl = ampls (k);
+	ph   = phases (k);
+	signal = signal + ampl * sin (2 * pi * freq * t + ph);
 end
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -60,7 +55,7 @@ for k = harmonics,
 	reconstructed = reconstructed + v + w;
 end
 
-plot (t, reconstructed, 'g');
+plot (t, reconstructed, 'g*', 'Size', 0.001);
 
 
 
